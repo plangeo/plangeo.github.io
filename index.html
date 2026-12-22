@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Portal Digital ScanLab · Mario Molina. Diseño, digitalización de planos, mapas GIS y desarrollo web para el sector AEC." />
+<title>Mario Molina | ScanLab · Portal Digital AEC</title>
+
+<!-- Favicon: solo el cluster de píxeles (ícono de marca) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect x='18' y='42' width='11' height='11' rx='2' fill='%230B3A5E'/%3E%3Crect x='33' y='26' width='9' height='9' rx='2' fill='%231565C0'/%3E%3Crect x='44' y='38' width='14' height='14' rx='3' fill='%2329B6F6'/%3E%3Crect x='28' y='54' width='8' height='8' rx='2' fill='%230D47A1'/%3E%3Crect x='44' y='58' width='10' height='10' rx='2' fill='%230288D1'/%3E%3Crect x='58' y='42' width='7' height='7' rx='2' fill='%234FC3F7'/%3E%3Crect x='56' y='24' width='6' height='6' rx='1.5' fill='%2381D4FA'/%3E%3Crect x='22' y='22' width='6' height='6' rx='1.5' fill='%231976D2'/%3E%3Crect x='60' y='56' width='8' height='8' rx='2' fill='%2329B6F6'/%3E%3Crect x='38' y='68' width='6' height='6' rx='1.5' fill='%234FC3F7'/%3E%3C/svg%3E" />
+
+<!-- Precarga de recursos críticos -->
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="image" fetchpriority="high"
+  href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fm=webp&w=1200&q=70" />
+<!-- Fuente del wordmark (para el SVG inline del logo) -->
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet" />
+
+<style>
+/* =============================================================================
+   PORTAL SCANLAB · LINK-IN-BIO PROPIO
+   ⚙️ ZONA DE CONFIGURACIÓN RÁPIDA:
+   - Colores: variables en :root
+   - Carrusel: <div class="slide"> en el HTML
+   - Logo: <div class="logo-lockup"> (SVG inline o <img>)
+   - Botones: <a class="link-btn">
+   ============================================================================= */
+:root {
+  --bg-main:    #05080c;
+  --bg-card:    #0b1118;
+  --bg-btn:     #101823;
+  --bg-btn-hov: #14202e;
+  --cyan:       #22d3ee;
+  --cyan-soft:  rgba(34, 211, 238, .12);
+  --yellow:     #facc15;
+  --green:      #22c55e;
+  --text:       #dbe6f2;
+  --muted:      #7b8b9e;
+  --border:     #1c2836;
+  --radius:     14px;
+  --font:       system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:       ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-main);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 28px 14px 48px;
+  background-image:
+    linear-gradient(to right,  rgba(34,211,238,.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34,211,238,.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.card {
+  width: 100%;
+  max-width: 640px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,.7), 0 0 40px rgba(34,211,238,.06);
+  animation: rise .6s cubic-bezier(.16,1,.3,1);
+}
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+/* =============================================================
+   1 · CARRUSEL DE RENDERS (portada)
+   ============================================================= */
+.carousel { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+.slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.04);
+  transition: opacity .9s ease, transform 1.4s ease; }
+.slide.active { opacity: 1; transform: scale(1); }
+.slide img { width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(1.05) contrast(1.03); }
+.slide::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(5,8,12,.15) 30%, rgba(5,8,12,.85) 100%); }
+.slide-caption { position: absolute; left: 18px; bottom: 44px; z-index: 2;
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--cyan); background: rgba(5,8,12,.55); border: 1px solid rgba(34,211,238,.35);
+  backdrop-filter: blur(4px); padding: 6px 12px; border-radius: 999px; }
+.car-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 38px; height: 38px; display: grid; place-items: center;
+  background: rgba(5,8,12,.55); border: 1px solid var(--border); border-radius: 50%;
+  color: var(--text); cursor: pointer; backdrop-filter: blur(4px); transition: all .2s ease; }
+.car-arrow:hover { border-color: var(--cyan); color: var(--cyan); }
+.car-arrow.prev { left: 12px; } .car-arrow.next { right: 12px; }
+.car-arrow svg { width: 18px; height: 18px; }
+.dots { position: absolute; bottom: 14px; left: 0; right: 0; z-index: 3;
+  display: flex; justify-content: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.25);
+  border: none; cursor: pointer; padding: 0; transition: all .3s ease; }
+.dot.active { background: var(--cyan); width: 22px; border-radius: 4px; }
+.car-progress { position: absolute; top: 0; left: 0; height: 3px; width: 0; z-index: 3;
+  background: linear-gradient(90deg, var(--cyan), var(--yellow)); }
+
+/* =============================================================
+   2 · LOGO HORIZONTAL + IDENTIDAD  (lockup rectangular)
+   ============================================================= */
+.identity { text-align: center; padding: 28px 28px 8px; }
+.logo-lockup { display: inline-flex; justify-content: center; margin-bottom: 14px; }
+.logo-lockup img,
+.logo-lockup svg {
+  height: 58px; width: auto; display: block;
+  filter: drop-shadow(0 0 14px rgba(34, 211, 238, .28));
+  transition: filter .3s ease, transform .3s ease;
+}
+.logo-lockup:hover img,
+.logo-lockup:hover svg {
+  filter: drop-shadow(0 0 22px rgba(34, 211, 238, .5));
+  transform: scale(1.03);
+}
+.identity h1 { font-size: 1.9rem; font-weight: 700; color: #fff; letter-spacing: -.02em; }
+.tagline { font-family: var(--mono); font-size: .72rem; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .06em; margin-top: 8px; line-height: 1.7; }
+.tagline b { color: var(--cyan); font-weight: 500; }
+
+/* =============================================================
+   3 · DESCRIPCIÓN DEL PORTAL
+   ============================================================= */
+.about { margin: 22px 24px 6px; padding: 18px 22px; background: var(--bg-btn);
+  border: 1px solid var(--border); border-left: 3px solid var(--cyan);
+  border-radius: var(--radius); font-size: .92rem; color: var(--text); }
+.about strong { color: #fff; }
+.about .mono-note { display: block; margin-top: 10px; font-family: var(--mono);
+  font-size: .72rem; color: var(--muted); }
+.about .mono-note span { color: var(--yellow); }
+
+/* =============================================================
+   4 · BOTONES APILADOS (miniatura configurable)
+   ============================================================= */
+.links { padding: 20px 24px 8px; display: flex; flex-direction: column; gap: 14px; }
+.link-btn { display: flex; align-items: center; gap: 14px; padding: 12px 16px;
+  background: var(--bg-btn); border: 1px solid var(--border); border-radius: var(--radius);
+  text-decoration: none; color: var(--text); transition: all .25s ease;
+  position: relative; overflow: hidden; }
+.link-btn::after { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(34,211,238,.08), transparent);
+  transition: left .5s ease; }
+.link-btn:hover { border-color: var(--cyan); background: var(--bg-btn-hov);
+  transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.5), 0 0 18px rgba(34,211,238,.12); }
+.link-btn:hover::after { left: 130%; }
+.thumb { width: 46px; height: 46px; flex-shrink: 0; border-radius: 10px;
+  display: grid; place-items: center; background: var(--cyan-soft);
+  border: 1px solid rgba(34,211,238,.3); color: var(--cyan); }
+.thumb svg { width: 22px; height: 22px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; }
+.thumb.green  { background: rgba(34,197,94,.12);  border-color: rgba(34,197,94,.4);  color: var(--green); }
+.thumb.yellow { background: rgba(250,204,21,.1);  border-color: rgba(250,204,21,.35); color: var(--yellow); }
+.link-info { flex: 1; min-width: 0; }
+.link-title { font-size: .98rem; font-weight: 600; color: #fff; }
+.link-sub { font-family: var(--mono); font-size: .7rem; color: var(--muted); margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.link-num { font-family: var(--mono); font-size: .75rem; color: var(--muted); margin-right: 2px; }
+.chev { color: var(--muted); flex-shrink: 0; transition: all .25s ease; }
+.link-btn:hover .chev { color: var(--cyan); transform: translateX(3px); }
+.chev svg { width: 18px; height: 18px; display: block; }
+.link-btn.wa { border-color: rgba(34,197,94,.35); }
+.link-btn.wa:hover { border-color: var(--green); box-shadow: 0 10px 24px rgba(0,0,0,.5), 0 0 18px rgba(34,197,94,.15); }
+
+/* =============================================================
+   5 · FOOTER
+   ============================================================= */
+.footer { margin-top: 26px; padding: 20px 28px 26px; border-top: 1px dashed var(--border); text-align: center; }
+.footer .socials { display: flex; justify-content: center; gap: 12px; margin-bottom: 12px; }
+.footer .socials a { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--border); color: var(--muted); transition: all .2s ease; }
+.footer .socials a:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-2px); }
+.footer .socials svg { width: 16px; height: 16px; }
+.copyright { font-family: var(--mono); font-size: .68rem; color: var(--muted); }
+.copyright span { color: var(--cyan); }
+
+@media (max-width: 480px) {
+  body { padding: 12px 8px 32px; }
+  .card { border-radius: 16px; }
+  .identity h1 { font-size: 1.6rem; }
+  .logo-lockup img, .logo-lockup svg { height: 48px; }
+  .about, .links { margin-left: 14px; margin-right: 14px; padding-left: 14px; padding-right: 14px; }
+  .car-arrow { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<main class="card">
+
+  <!-- =========================================================
+       1 · CARRUSEL DE RENDERS AEC
+       ➕ Agregar slide: duplicar un <div class="slide">.
+       🖼️ Tus renders: assets/img/render-01.webp (1200px, q70-75)
+       ========================================================= -->
+  <section class="carousel" id="carousel" aria-label="Galería de proyectos ScanLab">
+
+    <div class="slide active">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fm=webp&w=1200&q=70"
+           alt="Render de vivienda moderna" fetchpriority="high" decoding="async">
+      <span class="slide-caption">Render · Vivienda unifamiliar</span>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fm=webp&w=1200&q=70"
+           alt="Interiorismo visualizado en 3D" loading="lazy" decoding="async">
+      <span class="slide-caption">Interiorismo · Visualización 3D</span>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fm=webp&w=1200&q=70"
+           alt="Planos y bocetos de arquitectura" loading="lazy" decoding="async">
+      <span class="slide-caption">Planos · Digitalización CAD / BIM</span>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fm=webp&w=1200&q=70"
+           alt="Obra en construcción con grúas" loading="lazy" decoding="async">
+      <span class="slide-caption">Obras · Dirección técnica</span>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fm=webp&w=1200&q=70"
+           alt="Red geoespacial global" loading="lazy" decoding="async">
+      <span class="slide-caption">GIS · Cartografía y mapas</span>
+    </div>
+
+    <div class="car-progress" id="carProgress"></div>
+    <button class="car-arrow prev" id="btnPrev" aria-label="Imagen anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="car-arrow next" id="btnNext" aria-label="Imagen siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- =========================================================
+       2 · LOGO HORIZONTAL + IDENTIDAD
+       🖼️ Para tu PNG real: reemplazá el <svg> por
+          <img src="assets/img/logo-scanlab.webp" alt="Logo ScanLab" width="240" height="58">
+       ========================================================= -->
+  <header class="identity">
+    <div class="logo-lockup" aria-label="ScanLabb — Laboratorio Digital">
+      <svg viewBox="0 0 360 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ScanLab">
+        <defs>
+          <linearGradient id="gScan" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F4F8FB"/><stop offset="1" stop-color="#AEBDC9"/>
+          </linearGradient>
+          <linearGradient id="gLab" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5FD4FF"/><stop offset="1" stop-color="#0A84FF"/>
+          </linearGradient>
+        </defs>
+        <!-- Cluster de píxeles (ícono) -->
+        <g>
+          <rect x="18" y="42" width="11" height="11" rx="2" fill="#0B3A5E"/>
+          <rect x="33" y="26" width="9"  height="9"  rx="2" fill="#1565C0"/>
+          <rect x="44" y="38" width="14" height="14" rx="3" fill="#29B6F6"/>
+          <rect x="28" y="54" width="8"  height="8"  rx="2" fill="#0D47A1"/>
+          <rect x="44" y="58" width="10" height="10" rx="2" fill="#0288D1"/>
+          <rect x="58" y="42" width="7"  height="7"  rx="2" fill="#4FC3F7"/>
+          <rect x="56" y="24" width="6"  height="6"  rx="1.5" fill="#81D4FA"/>
+          <rect x="22" y="22" width="6"  height="6"  rx="1.5" fill="#1976D2"/>
+          <rect x="60" y="56" width="8"  height="8"  rx="2" fill="#29B6F6"/>
+          <rect x="38" y="68" width="6"  height="6"  rx="1.5" fill="#4FC3F7"/>
+          <rect x="52" y="14" width="5"  height="5"  rx="1" fill="#0288D1"/>
+          <rect x="14" y="56" width="5"  height="5"  rx="1" fill="#0B3A5E"/>
+        </g>
+        <!-- Wordmark -->
+        <text x="86" y="66" font-family="Comfortaa, Quicksand, system-ui, sans-serif"
+              font-size="52" font-weight="700" letter-spacing="1">
+          <tspan fill="url(#gScan)">Scan</tspan><tspan fill="url(#gLab)">Labb</tspan>
+        </text>
+      </svg>
+    </div>
+
+    <h1>Mario Molina</h1>
+    <p class="tagline">
+      <b>Diseño</b> | Digitalización | Planos | Mapas | <b>Desarrollo Web</b><br>
+      Laboratorio Digital · Sector AEC
+    </p>
+  </header>
+
+  <!-- =========================================================
+       3 · DESCRIPCIÓN DEL PORTAL
+       ========================================================= -->
+  <section class="about">
+    <strong>Bienvenido al Portal ScanLabb.</strong> Punto único de acceso a mis servicios de
+    diseño, digitalización de planos, cartografía GIS y desarrollo de plataformas web
+    para los sectores de <strong>Ingeniería, Arquitectura y Construcción (AEC)</strong>.
+    Más de 35 años de trayectoria volcados en un ecosistema digital propio.
+    <span class="mono-note">📍 25 de Mayo, Buenos Aires, Argentina · <span>scanlabb.github.io</span></span>
+  </section>
+
+  <!-- =========================================================
+       4 · BOTONES APILADOS
+       ➕ Agregar botón: copiar un <a class="link-btn">.
+       🖼️ Miniatura con imagen: <span class="thumb"><img src="..."></span>
+       ========================================================= -->
+  <nav class="links" aria-label="Enlaces del portal">
+
+    <a class="link-btn" href="https://scanlabb.github.io" target="_blank" rel="noopener">
+      <span class="link-num">01</span>
+      <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+      <span class="link-info">
+        <span class="link-title">Portal Digital Principal</span>
+        <span class="link-sub">scanlabb.github.io</span>
+      </span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+    </a>
+
+
+
+    <a class="link-btn" href="https://scanlabb.github.io/portfolio" target="_blank" rel="noopener">
+      <span class="link-num">02</span>
+      <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+      <span class="link-info">
+        <span class="link-title">Portfolio · Proyectos 3D</span>
+        <span class="link-sub">Renders, BIM y visualización</span>
+      </span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+    </a>
+
+
+
+    <a class="link-btn" href="mailto:molina.aec@gmail.com?subject=Solicitud%20de%20presupuesto%20ScanLab">
+      <span class="link-num">03</span>
+      <span class="thumb yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg></span>
+      <span class="link-info">
+        <span class="link-title">Presupuesto sin cargo</span>
+        <span class="link-sub">molina.aec@gmail.com</span>
+      </span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+    </a>
+
+
+
+    <a class="link-btn wa" href="https://wa.me/5492345446330" target="_blank" rel="noopener">
+      <span class="link-num">04</span>
+      <span class="thumb green"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.55-.74-3.01-1.18-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07s.77-2.17 1.04-2.47c.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.24.6.83 2.06.9 2.21.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg></span>
+      <span class="link-info">
+        <span class="link-title">Hablemos de tu proyecto</span>
+        <span class="link-sub">WhatsApp · +54 9 2345 44-6330</span>
+      </span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+    </a>
+
+
+
+    <a class="link-btn" href="https://www.linkedin.com/in/mario-molina-scanlabb" target="_blank" rel="noopener">
+      <span class="link-num">05</span>
+      <span class="thumb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.16h4.56V23H.22V8.16zM8.34 8.16h4.37v2.02h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v8.19h-4.56v-7.26c0-1.73-.03-3.96-2.41-3.96-2.42 0-2.79 1.89-2.79 3.84V23H8.34V8.16z"/></svg></span>
+      <span class="link-info">
+        <span class="link-title">LinkedIn Profesional</span>
+        <span class="link-sub">Red de contactos · Ingeniería & GIS</span>
+      </span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+    </a>
+
+
+
+    <a class="link-btn" href="https://maps.google.com" target="_blank" rel="noopener">
+      <span class="link-num">06</span>
+      <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span>
+      <span class="link-info">
+        <span class="link-title">Mapas & Relevamientos GIS</span>
+        <span class="link-sub">Cartografía, topografía y drones</span>
+      </span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+    </a>
+
+  </nav>
+
+  <!-- =========================================================
+       5 · FOOTER
+       ========================================================= -->
+  <footer class="footer">
+    <div class="socials">
+      <a href="https://scanlabb.github.io" aria-label="Web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+      <a href="mailto:molina.aec@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+      <a href="https://wa.me/5492345446330" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg></a>
+    </div>
+    <p class="copyright">© 2026 <span>MARIO MOLINA</span> · ESTUDIO SCANLAB · PORTAL AEC</p>
+  </footer>
+
+</main>
+
+<script>
+/* ===========================================================================
+   CARRUSEL · vanilla JS, sin dependencias
+   Autoplay 5s + pausa en hover/pestaña oculta + flechas + dots + swipe + teclado
+   =========================================================================== */
+(function () {
+  const car      = document.getElementById('carousel');
+  const slides   = [...car.querySelectorAll('.slide')];
+  const dotsBox  = document.getElementById('dots');
+  const progress = document.getElementById('carProgress');
+  const DUR      = 5000;
+  let idx = 0, timer = null, raf = null, start = 0;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'dot' + (i === 0 ? ' active' : '');
+    b.setAttribute('aria-label', 'Ver imagen ' + (i + 1));
+    b.addEventListener('click', () => { go(i); restart(); });
+    dotsBox.appendChild(b);
+  });
+  const dots = [...dotsBox.children];
+
+  function go(i) {
+    idx = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => s.classList.toggle('active', n === idx));
+    dots.forEach((d, n) => d.classList.toggle('active', n === idx));
+  }
+  function animateProgress() {
+    cancelAnimationFrame(raf);
+    start = performance.now();
+    const tick = now => {
+      const p = Math.min((now - start) / DUR, 1);
+      progress.style.width = (p * 100) + '%';
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (reduceMotion) return;
+    stop();
+    animateProgress();
+    timer = setInterval(() => { go(idx + 1); animateProgress(); }, DUR);
+  }
+  function stop()  { clearInterval(timer); cancelAnimationFrame(raf); progress.style.width = '0'; }
+  function restart() { play(); }
+
+  document.getElementById('btnNext').addEventListener('click', () => { go(idx + 1); restart(); });
+  document.getElementById('btnPrev').addEventListener('click', () => { go(idx - 1); restart(); });
+  car.addEventListener('mouseenter', stop);
+  car.addEventListener('mouseleave', play);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : play());
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { go(idx + 1); restart(); }
+    if (e.key === 'ArrowLeft')  { go(idx - 1); restart(); }
+  });
+  let x0 = null;
+  car.addEventListener('pointerdown', e => x0 = e.clientX);
+  car.addEventListener('pointerup', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    if (Math.abs(dx) > 40) { go(idx + (dx < 0 ? 1 : -1)); restart(); }
+    x0 = null;
+  });
+
+  play();
+})();
+</script>
+
+</body>
+</html>
