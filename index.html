@@ -3,448 +3,338 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Portal Digital ScanLabb · Mario Molina. Diseño, digitalización de planos, mapas GIS y desarrollo web para el sector AEC." />
-<title>Mario Molina | ScanLabb · Portal Digital AEC</title>
-
-<!-- Favicon: cluster de píxeles -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect x='18' y='42' width='11' height='11' rx='2' fill='%230B3A5E'/%3E%3Crect x='33' y='26' width='9' height='9' rx='2' fill='%231565C0'/%3E%3Crect x='44' y='38' width='14' height='14' rx='3' fill='%2329B6F6'/%3E%3Crect x='28' y='54' width='8' height='8' rx='2' fill='%230D47A1'/%3E%3Crect x='44' y='58' width='10' height='10' rx='2' fill='%230288D1'/%3E%3Crect x='58' y='42' width='7' height='7' rx='2' fill='%234FC3F7'/%3E%3Crect x='56' y='24' width='6' height='6' rx='1.5' fill='%2381D4FA'/%3E%3Crect x='22' y='22' width='6' height='6' rx='1.5' fill='%231976D2'/%3E%3Crect x='60' y='56' width='8' height='8' rx='2' fill='%2329B6F6'/%3E%3Crect x='38' y='68' width='6' height='6' rx='1.5' fill='%234FC3F7'/%3E%3C/svg%3E" />
-
-<link rel="preconnect" href="https://images.unsplash.com" crossorigin />
-<link rel="preload" as="image" fetchpriority="high"
-  href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fm=webp&w=1200&q=70" />
+<title>Mario Molina | Portal AEC · Estudio PlanGeo</title>
 
 <style>
 /* =============================================================================
-   PORTAL SCANLABB · LINK-IN-BIO PROPIO
-   ⚙️ CONFIGURACIÓN RÁPIDA:
-   - Logo: buscá "LOGO" en el HTML y cambiá la ruta de <img>
-   - Carrusel: buscá "CARRUSEL" y duplicá/borrá <div class="slide">
-   - Tiempo entre slides: variable --slide-dur (abajo)
-   - Botones: buscá "BOTONES"
+   🎛️ PANEL DE CONTROL PARAMÉTRICO
    ============================================================================= */
 :root {
-  --bg-main:    #05080c;
-  --bg-card:    #0b1118;
-  --bg-btn:     #101823;
-  --bg-btn-hov: #14202e;
-  --cyan:       #22d3ee;
-  --cyan-soft:  rgba(34, 211, 238, .12);
-  --yellow:     #facc15;
-  --green:      #22c55e;
-  --text:       #dbe6f2;
-  --muted:      #7b8b9e;
-  --border:     #1c2836;
-  --radius:     14px;
-  --font:       system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono:       ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --slide-dur:  8s;   /* ⏱️ TIEMPO ENTRE SLIDES — cambiá este valor */
+  /* --- 1. COLORES --- */
+  --color-acento:        #00E5FF;       /* Cian Neón (Bordes, Números, Iconos) */
+  --color-acento-hover:  #5BF2FF;       /* Cian más claro para interacciones */
+  
+  /* Colores de Texto */
+  --color-texto-titulo:  #FFFFFF;       /* Blanco puro para títulos de botones */
+  --color-texto-sub:     #A5F3FC;       /* Azul acero muy claro para descripciones (Vivo pero legible) */
+  --color-texto-base:    #E2E8F0;       /* Texto general */
+  --color-bienvenida:    #E0FFFF;       /* Color destacado para la tarjeta de bienvenida */
+  
+  /* Fondos */
+  --color-fondo-principal: #050505;
+  --color-fondo-card:    #08090C;
+  --color-borde-fino:    #333333;
+  --color-fondo-btn:     rgba(0, 0, 0, 0.45);
+  --color-fondo-welcome: rgba(0, 229, 255, 0.05);
+
+  /* --- 2. TIEMPO Y DIMENSIONES --- */
+  --tiempo-carrusel:     5s;            /* ⏱️ AJUSTA AQUÍ LOS SEGUNDOS DEL CARRUSEL */
+  
+  --ancho-max-card:      560px;
+  --tamano-logo-hero:    72px;
+  --tamano-titulo-h1:    1.1rem;
+  
+  /* Tipografías */
+  --fuente-web: 'Trebuchet MS', Tahoma, Geneva, Verdana, sans-serif;
+  --fuente-cad: 'Lucida Console', 'Courier New', monospace;
+
+  /* Grilla */
+  --tamano-grid:         20px;
+  --color-grid-linea:    rgba(0, 229, 255, 0.045);
+  --color-grid-mayor:    rgba(0, 229, 255, 0.09);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 
 body {
-  background: var(--bg-main);
-  color: var(--text);
-  font-family: var(--font);
+  font-family: var(--fuente-web);
+  background-color: var(--color-fondo-principal);
+  color: var(--color-texto-base);
   line-height: 1.6;
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  padding: 28px 14px 48px;
+  padding: 26px 14px 44px;
   background-image:
-    linear-gradient(to right,  rgba(34,211,238,.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34,211,238,.04) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(var(--color-grid-linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-linea) 1px, transparent 1px),
+    linear-gradient(var(--color-grid-mayor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-mayor) 1px, transparent 1px);
+  background-size:
+    var(--tamano-grid) var(--tamano-grid),
+    var(--tamano-grid) var(--tamano-grid),
+    calc(var(--tamano-grid) * 5) calc(var(--tamano-grid) * 5),
+    calc(var(--tamano-grid) * 5) calc(var(--tamano-grid) * 5);
 }
 
 .card {
-  width: 100%;
-  max-width: 640px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0,0,0,.7), 0 0 40px rgba(34,211,238,.06);
-  animation: rise .35s ease-out;   /* ⚡ entrada más corta */
+  width: 100%; max-width: var(--ancho-max-card);
+  background: var(--color-fondo-card);
+  border: 1px solid var(--color-borde-fino);
+  border-top: 5px solid var(--color-acento);
+  border-radius: 6px; overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0,0,0,.5);
 }
-@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
-/* =============================================================
-   1 · CARRUSEL DE RENDERS AEC
-   ============================================================= */
-.carousel { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
-.slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.01);
-  transition: opacity .7s ease, transform 1s ease; }   /* ⚡ zoom mínimo */
-.slide.active { opacity: 1; transform: scale(1); }
-.slide img { width: 100%; height: 100%; object-fit: cover; display: block;
-  filter: saturate(1.05) contrast(1.03); }
-.slide::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(5,8,12,.15) 30%, rgba(5,8,12,.85) 100%); }
-.slide-caption { position: absolute; left: 18px; bottom: 44px; z-index: 2;
-  font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--cyan); background: rgba(5,8,12,.55); border: 1px solid rgba(34,211,238,.35);
-  backdrop-filter: blur(4px); padding: 6px 12px; border-radius: 999px; }
-.car-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
-  width: 38px; height: 38px; display: grid; place-items: center;
-  background: rgba(5,8,12,.55); border: 1px solid var(--border); border-radius: 50%;
-  color: var(--text); cursor: pointer; backdrop-filter: blur(4px); transition: all .2s ease; }
-.car-arrow:hover { border-color: var(--cyan); color: var(--cyan); }
-.car-arrow.prev { left: 12px; } .car-arrow.next { right: 12px; }
-.car-arrow svg { width: 18px; height: 18px; }
-.dots { position: absolute; bottom: 14px; left: 0; right: 0; z-index: 3;
-  display: flex; justify-content: center; gap: 8px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.25);
-  border: none; cursor: pointer; padding: 0; transition: all .3s ease; }
-.dot.active { background: var(--cyan); width: 22px; border-radius: 4px; }
-.car-progress { position: absolute; top: 0; left: 0; height: 3px; width: 0; z-index: 3;
-  background: linear-gradient(90deg, var(--cyan), var(--yellow)); }
+/* VISOR */
+.visor {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  background-color: rgba(0, 0, 0, 0.55);
+  border-bottom: 1px solid var(--color-borde-fino);
+}
+.visor img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: opacity .6s ease-in-out;
+}
+.visor::before, .visor::after {
+  content: ''; position: absolute; width: 20px; height: 20px; z-index: 2; pointer-events: none;
+}
+.visor::before { top: -1px; left: -1px; border-top: 2px solid var(--color-acento); border-left: 2px solid var(--color-acento); }
+.visor::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--color-acento); border-right: 2px solid var(--color-acento); }
 
-/* =============================================================
-   2 · LOGO HORIZONTAL (imagen real)
-   ============================================================= */
-.identity { text-align: center; padding: 28px 28px 8px; }
-.logo-lockup { display: inline-flex; justify-content: center; margin-bottom: 14px; }
+.visor-tag {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  font-family: var(--fuente-cad); font-size: .65rem; letter-spacing: 1px;
+  color: var(--color-acento); background: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(0, 229, 255, .4); padding: 4px 8px; border-radius: 2px;
+}
+
+/* IDENTIDAD */
+.identity { text-align: center; padding: 26px 26px 6px; }
 .logo-lockup img {
-  height: 58px; width: auto; display: block;
-  filter: drop-shadow(0 0 14px rgba(34, 211, 238, .28));
-  transition: filter .3s ease, transform .3s ease;
+  height: var(--tamano-logo-hero); width: auto; display: block; margin: 0 auto;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.7)); transition: transform .3s ease;
 }
-.logo-lockup:hover img {
-  filter: drop-shadow(0 0 22px rgba(34, 211, 238, .5));
-  transform: scale(1.03);
+.logo-lockup:hover img { transform: scale(1.03); filter: drop-shadow(0 0 16px rgba(0, 229, 255, .45)); }
+
+.portal-tag {
+  font-family: var(--fuente-cad); font-size: .68rem; letter-spacing: 3px;
+  color: var(--color-acento); text-transform: uppercase; margin-bottom: 10px; opacity: .85;
 }
-.identity h1 { font-size: 1.9rem; font-weight: 700; color: #fff; letter-spacing: -.02em; }
-.tagline { font-family: var(--mono); font-size: .72rem; color: var(--muted);
-  text-transform: uppercase; letter-spacing: .06em; margin-top: 8px; line-height: 1.7; }
-.tagline b { color: var(--cyan); font-weight: 500; }
+.portal-tag .cursor {
+  display: inline-block; width: 7px; height: 1em; background: var(--color-acento);
+  vertical-align: text-bottom; margin-left: 4px; animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
 
-/* =============================================================
-   3 · DESCRIPCIÓN DEL PORTAL
-   ============================================================= */
-.about { margin: 22px 24px 6px; padding: 18px 22px; background: var(--bg-btn);
-  border: 1px solid var(--border); border-left: 3px solid var(--cyan);
-  border-radius: var(--radius); font-size: .92rem; color: var(--text); }
-.about strong { color: #fff; }
-.about .mono-note { display: block; margin-top: 10px; font-family: var(--mono);
-  font-size: .72rem; color: var(--muted); }
-.about .mono-note span { color: var(--yellow); }
+.hero-title {
+  font-size: var(--tamano-titulo-h1); font-weight: bold; color: var(--color-texto-base);
+  letter-spacing: 2px; text-transform: uppercase; line-height: 1.2;
+}
+.hero-tagline {
+  display: inline-block; margin-top: 10px; font-family: var(--fuente-cad); font-size: .72rem;
+  color: var(--color-acento); letter-spacing: 1px;
+  border-left: 2px solid var(--color-acento); border-right: 2px solid var(--color-acento);
+  padding: 4px 12px;
+}
 
-/* =============================================================
-   4 · BOTONES APILADOS
-   ============================================================= */
-.links { padding: 20px 24px 8px; display: flex; flex-direction: column; gap: 14px; }
-.link-btn { display: flex; align-items: center; gap: 14px; padding: 12px 16px;
-  background: var(--bg-btn); border: 1px solid var(--border); border-radius: var(--radius);
-  text-decoration: none; color: var(--text); transition: all .25s ease; }
-/* ⚡ sin ::after de brillo que barría → menos repaints */
-.link-btn:hover { border-color: var(--cyan); background: var(--bg-btn-hov);
-  transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.5), 0 0 16px rgba(34,211,238,.1); }
-.thumb { width: 46px; height: 46px; flex-shrink: 0; border-radius: 10px;
-  display: grid; place-items: center; background: var(--cyan-soft);
-  border: 1px solid rgba(34,211,238,.3); color: var(--cyan); }
-.thumb svg { width: 22px; height: 22px; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; }
-.thumb.green  { background: rgba(34,197,94,.12);  border-color: rgba(34,197,94,.4);  color: var(--green); }
-.thumb.yellow { background: rgba(250,204,21,.1);  border-color: rgba(250,204,21,.35); color: var(--yellow); }
+/* BIENVENIDA */
+.welcome-card {
+  margin: 16px auto; padding: 16px;
+  background: var(--color-fondo-welcome);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: 4px; text-align: left;
+}
+.welcome-text {
+  font-size: 0.85rem; color: var(--color-bienvenida); line-height: 1.5;
+}
+
+.hero-author { margin-top: 16px; }
+.author-name {
+  display: block; font-size: 1.1rem; font-weight: bold;
+  color: var(--color-texto-base); letter-spacing: 2px; text-transform: uppercase;
+}
+.author-role {
+  display: block; font-family: var(--fuente-cad); font-size: .68rem;
+  letter-spacing: 2px; color: var(--color-texto-sub); text-transform: uppercase;
+}
+
+/* BOTONES */
+.links { padding: 22px 24px 10px; display: flex; flex-direction: column; gap: 12px; }
+.link-btn {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  background: var(--color-fondo-btn); border: 1px solid var(--color-borde-fino);
+  border-radius: 4px; text-decoration: none; color: var(--color-texto-base);
+  font-family: var(--fuente-cad); font-size: .82rem; letter-spacing: 1px;
+  transition: all .25s ease;
+}
+.link-btn:hover {
+  border-color: var(--color-acento); color: #fff; transform: translateY(-2px);
+  box-shadow: 0 0 14px rgba(0, 229, 255, .25), 0 8px 20px rgba(0,0,0,.5);
+}
+
+/* ESTILO VIVO PARA LINKS */
+.link-num { color: var(--color-acento); font-weight: bold; min-width: 20px; }
 .link-info { flex: 1; min-width: 0; }
-.link-title { font-size: .98rem; font-weight: 600; color: #fff; }
-.link-sub { font-family: var(--mono); font-size: .7rem; color: var(--muted); margin-top: 2px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.link-num { font-family: var(--mono); font-size: .75rem; color: var(--muted); margin-right: 2px; }
-.chev { color: var(--muted); flex-shrink: 0; transition: all .25s ease; }
-.link-btn:hover .chev { color: var(--cyan); transform: translateX(3px); }
-.chev svg { width: 18px; height: 18px; display: block; }
-.link-btn.wa { border-color: rgba(34,197,94,.35); }
-.link-btn.wa:hover { border-color: var(--green); box-shadow: 0 8px 20px rgba(0,0,0,.5), 0 0 16px rgba(34,197,94,.12); }
+.link-title { 
+  display: block; font-weight: bold; color: var(--color-texto-titulo); margin-bottom: 2px; 
+}
+.link-sub {
+  display: block; font-size: .72rem; 
+  color: var(--color-texto-sub); /* Color vivo para subtítulos */
+  white-space: normal; line-height: 1.3;
+}
+.link-arrow { color: var(--color-acento); transition: transform .25s; }
+.link-btn:hover .link-arrow { transform: translateX(5px); }
 
-/* =============================================================
-   5 · FOOTER
-   ============================================================= */
-.footer { margin-top: 26px; padding: 20px 28px 26px; border-top: 1px dashed var(--border); text-align: center; }
-.footer .socials { display: flex; justify-content: center; gap: 12px; margin-bottom: 12px; }
-.footer .socials a { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-  border: 1px solid var(--border); color: var(--muted); transition: all .2s ease; }
-.footer .socials a:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-2px); }
-.footer .socials svg { width: 16px; height: 16px; }
-.copyright { font-family: var(--mono); font-size: .68rem; color: var(--muted); }
-.copyright span { color: var(--cyan); }
+/* WHATSAPP */
+.link-btn.wa { border-color: rgba(37, 211, 102, .35); }
+.link-btn.wa:hover {
+  border-color: #25D366;
+  box-shadow: 0 0 14px rgba(37, 211, 102, .25), 0 8px 20px rgba(0,0,0,.5);
+}
+.link-btn.wa .link-num, .link-btn.wa .link-arrow { color: #25D366; }
+.link-btn.wa .link-title { color: #fff; }
+.link-btn.wa .link-sub { color: #86EFAC; } /* Verde claro para sub de WA */
+
+/* FOOTER */
+.terminal-footer {
+  margin-top: 22px; padding: 16px 20px 24px;
+  border-top: 1px dashed var(--color-borde-fino); text-align: center;
+  font-family: var(--fuente-cad); font-size: .65rem;
+  letter-spacing: 1px; color: var(--color-texto-sub); line-height: 1.9;
+}
+.terminal-footer b { color: var(--color-acento); font-weight: normal; }
 
 @media (max-width: 480px) {
-  body { padding: 12px 8px 32px; }
-  .card { border-radius: 16px; }
-  .identity h1 { font-size: 1.6rem; }
-  .logo-lockup img { height: 48px; }
-  .about, .links { margin-left: 14px; margin-right: 14px; padding-left: 14px; padding-right: 14px; }
-  .car-arrow { width: 32px; height: 32px; }
+  body { padding: 12px 8px 30px; }
+  :root { --tamano-logo-hero: 56px; --tamano-titulo-h1: .95rem; }
+  .identity { padding: 20px 16px 4px; }
+  .links { padding: 18px 14px 8px; }
 }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 
 <main class="card">
+  <figure class="visor" aria-label="Portada de proyectos PlanGeo">
+    <img id="imgPortada" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fm=webp&w=1200&q=70" alt="Render" fetchpriority="high" decoding="async">
+    <span class="visor-tag">&gt; PORTADA :: MODELO_01 [1:1]</span>
+  </figure>
 
-  <!-- =========================================================
-       1 · CARRUSEL DE RENDERS AEC
-       ➕ Agregar slide: duplicar un <div class="slide">.
-       🖼️ Tus renders: assets/img/render-01.webp (1200px, q70-75)
-       ========================================================= -->
-  <section class="carousel" id="carousel" aria-label="Galería de proyectos ScanLabb">
-
-    <div class="slide active">
-      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fm=webp&w=1200&q=70"
-           alt="Render de vivienda moderna" fetchpriority="high" decoding="async">
-      <span class="slide-caption">Render · Vivienda unifamiliar</span>
-    </div>
-    <div class="slide">
-      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fm=webp&w=1200&q=70"
-           alt="Interiorismo visualizado en 3D" loading="lazy" decoding="async">
-      <span class="slide-caption">Interiorismo · Visualización 3D</span>
-    </div>
-    <div class="slide">
-      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fm=webp&w=1200&q=70"
-           alt="Planos y bocetos de arquitectura" loading="lazy" decoding="async">
-      <span class="slide-caption">Planos · Digitalización CAD / BIM</span>
-    </div>
-    <div class="slide">
-      <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fm=webp&w=1200&q=70"
-           alt="Obra en construcción con grúas" loading="lazy" decoding="async">
-      <span class="slide-caption">Obras · Dirección técnica</span>
-    </div>
-    <div class="slide">
-      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fm=webp&w=1200&q=70"
-           alt="Red geoespacial global" loading="lazy" decoding="async">
-      <span class="slide-caption">GIS · Cartografía y mapas</span>
-    </div>
-
-    <div class="car-progress" id="carProgress"></div>
-    <button class="car-arrow prev" id="btnPrev" aria-label="Imagen anterior">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <button class="car-arrow next" id="btnNext" aria-label="Imagen siguiente">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-    </button>
-    <div class="dots" id="dots"></div>
-  </section>
-
-  <!-- =========================================================
-       2 · LOGO HORIZONTAL (imagen real)
-       ✏️  CAMBIÁ la ruta src="..." por la ubicación real de tu logo.
-       ⚠️  Mantené width y height en proporción 280:58 (≈ 4.83:1)
-           para que no haya saltos de layout (CLS).
-       ========================================================= -->
   <header class="identity">
-    <div class="logo-lockup" aria-label="ScanLabb — Laboratorio Digital">
-    <!--    <img src="assets/img/logo-scanlabb.webp"   --->
-          <img src="logos/mi_logo.png"
-           alt="Logo ScanLabb"
-           width="280" height="58"
-           fetchpriority="high" />
+    <div class="logo-lockup">
+      <img src="logos/plangeo_.png" alt="Logo PlanGeo" width="340" height="72" fetchpriority="high" />
+    </div>
+       <span class="author-role">PlanGeo Ingeniería Digital AEC</span>
+    <p>·</p>    
+    <p class="portal-tag">&gt; PORTAL_AEC<span class="cursor"></span></p>
+    <h1 class="hero-title">Ingeniería · Arquitectura · Construcción</h1>
+    <p class="hero-tagline">Planos · 3D · Digitalización · Sistemas · Web</p>
+     
+    <div class="welcome-card">
+      <p class="welcome-text">
+        Bienvenido al <strong>Portal AEC</strong>. Punto de acceso unificado de todos mis servicios de diseño, 
+        digitalización de planos, sistemas IT y desarrollo web, como PlanGeo y ScanLabb.<br>
+        Más de 35 años de trayectoria volcados en un ecosistema digital propio.
+      </p>
+      <p style="margin-top:10px; font-size:0.8em; color:var(--color-texto-sub)">
+        📍 <span style="color:#fff">25 de Mayo, Buenos Aires</span> · plangeo.github.io
+      </p>   
     </div>
 
-    <h1>Mario Molina</h1>
-    <p class="tagline">
-      <b>Diseño</b> | Digitalización | Planos | Mapas | <b>Desarrollo Web</b><br>
-      Laboratorio Digital · Sector AEC
-    </p>
+    <div class="hero-author">
+      <span class="author-name">Mario Molina</span>
+      <span class="author-role">Diseño y Dirección</span>
+    </div>
   </header>
 
-  <!-- =========================================================
-       3 · DESCRIPCIÓN DEL PORTAL
-       ========================================================= -->
-  <section class="about">
-    <strong>Bienvenido al Portal ScanLabb.</strong> Punto de acceso a mis servicios de
-    diseño, digitalización de planos, cartografía GIS y desarrollo de plataformas web.
-    Más de 35 años de trayectoria volcados en un ecosistema digital propio.
-    <span class="mono-note">📍 25 de Mayo, Buenos Aires, Argentina · <span>scanlabb.github.io</span></span>
-  </section>
-
-  <!-- =========================================================
-       4 · BOTONES APILADOS
-       ➕ Agregar botón: copiar un <a class="link-btn">.
-       🖼️ Miniatura con imagen: <span class="thumb"><img src="..."></span>
-       ========================================================= -->
-  <nav class="links" aria-label="Enlaces del portal">
-
+  <nav class="links">
     <a class="link-btn" href="https://scanlabb.github.io" target="_blank" rel="noopener">
       <span class="link-num">01</span>
-      <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
       <span class="link-info">
-        <span class="link-title">Portal de servicios ScanLabb</span>
-        <span class="link-sub">scanlabb.github.io</span>
+        <span class="link-title">Servicios - Laboratorio ScanLabb</span>
+        <span class="link-sub">Digitalización de planos, mapas, Sistemas IT y Desarrollo Web.</span>  
       </span>
-      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+      <span class="link-arrow">→</span>
     </a>
 
-
-    <a class="link-btn" href="https://scanlabb.github.io/portfolio" target="_blank" rel="noopener">
+    <a class="link-btn" href="https://mariomolinacc.github.io/" target="_blank" rel="noopener">
       <span class="link-num">02</span>
-      <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
       <span class="link-info">
-        <span class="link-title">Portfolio · Proyectos 3D</span>
-        <span class="link-sub">Renders, BIM y visualización</span>
+        <span class="link-title">Servicios - PlanGeo Oficina Técnica</span>
+        <span class="link-sub">Diseño 3D, Renders, Proyectos y Documentación Técnica.</span>
       </span>
-      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+      <span class="link-arrow">→</span>
     </a>
 
-
-<!--  
-    <a class="link-btn" href="mailto:molina.aec@gmail.com?subject=Solicitud%20de%20presupuesto%20ScanLabb">
+    <a class="link-btn" href="https://plangeo.github.io/io" target="_blank" rel="noopener">
       <span class="link-num">03</span>
-      <span class="thumb yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg></span>
       <span class="link-info">
-        <span class="link-title">Presupuesto sin cargo</span>
-        <span class="link-sub">molina.aec@gmail.com</span>
+        <span class="link-title">Mario Molina - Perfil Profesional</span>
+        <span class="link-sub">Trayectoria, Diseño y Dirección de proyectos.</span>
       </span>
-      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+      <span class="link-arrow">→</span>
     </a>
 
--->
-
-    <a class="link-btn wa" href="https://wa.me/5492345446330" target="_blank" rel="noopener">
+    <a class="link-btn wa" href="https://wa.me/5492345446330?text=Hola%20Mario,%20necesito%20informaci%C3%B3n" target="_blank" rel="noopener">
       <span class="link-num">04</span>
-      <span class="thumb green"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.05.24-3.55-.74-3.01-1.18-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07s.77-2.17 1.04-2.47c.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.24.6.83 2.06.9 2.21.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg></span>
       <span class="link-info">
-        <span class="link-title">[WA] Mensaje directo</span>
-        <span class="link-sub">WhatsApp · +54 9 2345 44-6330</span>
+        <span class="link-title">WhatsApp Directo</span>
+        <span class="link-sub">+54 9 2345 44-6330</span>
       </span>
-      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+      <span class="link-arrow">→</span>
     </a>
-
-<!-- 
-    <a class="link-btn" href="https://www.linkedin.com/in/mario-molina-scanlabb" target="_blank" rel="noopener">
-      <span class="link-num">05</span>
-      <span class="thumb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.16h4.56V23H.22V8.16zM8.34 8.16h4.37v2.02h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v8.19h-4.56v-7.26c0-1.73-.03-3.96-2.41-3.96-2.42 0-2.79 1.89-2.79 3.84V23H8.34V8.16z"/></svg></span>
-      <span class="link-info">
-        <span class="link-title">LinkedIn Profesional</span>
-        <span class="link-sub">Red de contactos · Ingeniería & GIS</span>
-      </span>
-      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
-    </a>
-
-
- 
-    <a class="link-btn" href="https://maps.google.com" target="_blank" rel="noopener">
-      <span class="link-num">06</span>
-      <span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span>
-      <span class="link-info">
-        <span class="link-title">Mapas & Relevamientos GIS</span>
-        <span class="link-sub">Cartografía, topografía y drones</span>
-      </span>
-      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
-    </a>
- -->
- 
   </nav>
 
-  <!-- =========================================================
-       5 · FOOTER
-       ========================================================= -->
-  <footer class="footer">
-    <div class="socials">
-      <a href="https://scanlabb.github.io" aria-label="Web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
-      <a href="mailto:molina.aec@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
-      <a href="https://wa.me/5492345446330" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg></a>
-    </div>
-    <p class="copyright">© 2026 <span>MARIO MOLINA</span> · ESTUDIO SCANLABB · PORTAL AEC</p>
+  <footer class="terminal-footer">
+    &gt; © 2026 · MARIO MOLINA - PORTAL AEC<br>
+    &gt; · PLANGEO · SCANLABB · 25 DE MAYO (PBA)<br>
+    &gt; <b>plangeo.github.io</b>
   </footer>
-
 </main>
 
 <script>
-/* ===========================================================================
-   CARRUSEL LIVIANO · vanilla JS
-   - Autoplay con duración configurable (--slide-dur)
-   - Pausa automática cuando el carrusel NO está en pantalla (IntersectionObserver)
-   - Pausa en hover, pestaña oculta y modo "reduced motion"
-   - Flechas, dots, swipe táctil, teclado ←/→
-   =========================================================================== */
 (function () {
-  const car      = document.getElementById('carousel');
-  const slides   = [...car.querySelectorAll('.slide')];
-  const dotsBox  = document.getElementById('dots');
-  const progress = document.getElementById('carProgress');
+  const imagenes = [
+    'renders/render_001.webp',
+    'renders/render_002.webp',
+    'renders/render_003.webp',
+    'renders/render_004.webp',
+    'renders/render_005.webp',
+    'renders/render_006.webp',
+  
+  ];
+  imagenes.forEach(src => { const i = new Image(); i.src = src; });
+  
+  let idx = 0;
+  const imgElement = document.getElementById('imgPortada');
+  
+  // LECTURA PARAMÉTRICA DEL TIEMPO
+  const styleRoot = getComputedStyle(document.documentElement);
+  const tiempoStr = styleRoot.getPropertyValue('--tiempo-carrusel').trim(); // Ej: "5s"
+  const segundos = parseFloat(tiempoStr); 
+  const milisegundos = segundos * 1000;
 
-  // ⏱️ Leer duración desde CSS (fallback 8000ms)
-  const cssDur = getComputedStyle(document.documentElement)
-                  .getPropertyValue('--slide-dur').trim();
-  const DUR = parseFloat(cssDur) * (cssDur.endsWith('ms') ? 1 : 1000) || 8000;
-
-  let idx = 0, timer = null, raf = null, start = 0, visible = true;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Dots
-  slides.forEach((_, i) => {
-    const b = document.createElement('button');
-    b.className = 'dot' + (i === 0 ? ' active' : '');
-    b.setAttribute('aria-label', 'Ver imagen ' + (i + 1));
-    b.addEventListener('click', () => { go(i); restart(); });
-    dotsBox.appendChild(b);
-  });
-  const dots = [...dotsBox.children];
-
-  function go(i) {
-    idx = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => s.classList.toggle('active', n === idx));
-    dots.forEach((d, n) => d.classList.toggle('active', n === idx));
-  }
-  function animateProgress() {
-    cancelAnimationFrame(raf);
-    start = performance.now();
-    const tick = now => {
-      const p = Math.min((now - start) / DUR, 1);
-      progress.style.width = (p * 100) + '%';
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-  }
-  function play() {
-    if (reduceMotion || !visible) return;
-    stop();
-    animateProgress();
-    timer = setInterval(() => { go(idx + 1); animateProgress(); }, DUR);
-  }
-  function stop()  { clearInterval(timer); cancelAnimationFrame(raf); progress.style.width = '0'; }
-  function restart() { play(); }
-
-  document.getElementById('btnNext').addEventListener('click', () => { go(idx + 1); restart(); });
-  document.getElementById('btnPrev').addEventListener('click', () => { go(idx - 1); restart(); });
-
-  car.addEventListener('mouseenter', stop);
-  car.addEventListener('mouseleave', () => { if (visible) play(); });
-  document.addEventListener('visibilitychange', () => document.hidden ? stop() : play());
-
-  // ⚡ IntersectionObserver: pausar cuando el carrusel no se ve
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        visible = e.isIntersecting;
-        if (visible) play(); else stop();
-      });
-    }, { threshold: 0.3 });   // 30% visible = "en pantalla"
-    io.observe(car);
+  function rotarImagen() {
+    idx = (idx + 1) % imagenes.length;
+    imgElement.style.opacity = 0;
+    setTimeout(() => {
+      imgElement.src = imagenes[idx];
+      imgElement.onload = () => { imgElement.style.opacity = 1; };
+    }, 600);
   }
 
-  // Teclado
-  document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { go(idx + 1); restart(); }
-    if (e.key === 'ArrowLeft')  { go(idx - 1); restart(); }
-  });
-
-  // Swipe
-  let x0 = null;
-  car.addEventListener('pointerdown', e => x0 = e.clientX);
-  car.addEventListener('pointerup', e => {
-    if (x0 === null) return;
-    const dx = e.clientX - x0;
-    if (Math.abs(dx) > 40) { go(idx + (dx < 0 ? 1 : -1)); restart(); }
-    x0 = null;
-  });
-
-  play();
+  setInterval(rotarImagen, milisegundos);
 })();
 </script>
+
+<!-- Recordatorio de lo que es cada imagen del script  - No borrar ) 
+
+(function () {
+  const imagenes = [
+    'renders/render_001.webp',  - Digitalización - Planos - Mapas -> CAD/GIS
+    'renders/render_002.webp',  - Render arquitectónico - Vivienda Unifamiliar I
+    'renders/render_003.webp',  - Visualización Urbana Aerea 
+    'renders/render_004.webp',  - GIS - Cartografia y Mapas
+    'renders/render_005.webp',  - Arquitectura interior I - Visualización 3D
+    'renders/render_006.webp',  - OBRAS - Dirección Técnica
+    'renders/render_007.webp',  - Render arquitectónico - Vivienda Unifamiliar II
+    'renders/render_008.webp',  - Arquitectura interior II - Visualización 3D
+ 
+   ];
+
+-->
 
 </body>
 </html>
