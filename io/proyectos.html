@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio de Proyectos - Mario Molina · ScanLabb. Evolución desde el croquis inicial hasta el render final." />
+    <title>Proyectos | Mario Molina · ScanLabb</title>
+    <style>
+        /* ========================================================================
+           PROPIEDADES DEL SISTEMA UNIFICADO (Portal AEC · ScanLabb)
+           ======================================================================== */
+        :root {
+            --bg-dark: #080c10;
+            --bg-surface: #0d131a;
+            --bg-surface-alt: #121a24;
+            --accent-cyan: #22d3ee;
+            --accent-cyan-dim: #0e7490;
+            --accent-amber: #facc15;
+            --text-light: #cbd5e1;
+            --text-muted: #7b8b9e;
+            --text-dim: #64748b;
+            --border-dim: #1e293b;
+            --radius: 6px;
+            --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --cad-font: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.55;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 66px 1.25rem 30px;
+            background-image: 
+                linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Efecto scanline sutil */
+        body::after { 
+            content: ''; position: fixed; inset: 0;
+            pointer-events: none; z-index: 9998; 
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); 
+            opacity: .2; 
+        }
+
+        /* ========================================================================
+           MENÚ DE NAVEGACIÓN SUPERIOR (Idéntico a index.html)
+           ======================================================================== */
+        .menu-navegacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            background: rgba(13, 19, 26, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--accent-cyan-dim);
+        }
+
+        .nav-brand {
+            font-family: var(--cad-font);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            letter-spacing: 0.08em;
+            padding: 10px 0;
+        }
+
+        .nav-brand span { color: var(--accent-amber); }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .menu-navegacion a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 11px 14px;
+            font-family: var(--cad-font);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .menu-navegacion a:hover,
+        .menu-navegacion a.active {
+            background: var(--bg-surface-alt);
+            color: var(--accent-amber);
+            border-bottom: 2px solid var(--accent-cyan);
+        }
+
+        @media (max-width: 768px) {
+            .menu-navegacion {
+                padding: 0 10px;
+                justify-content: center;
+            }
+            .nav-brand { display: none; }
+            .menu-navegacion a {
+                padding: 10px 8px;
+                font-size: 0.78rem;
+            }
+        }
+
+        /* ========================================================================
+           CONTENEDOR PRINCIPAL Y CABECERA
+           ======================================================================== */
+        .terminal-container { width: 100%; max-width: 1140px; z-index: 10; }
+        
+        .boot-screen { 
+            font-family: var(--cad-font); color: var(--accent-amber); 
+            font-size: 0.78rem; letter-spacing: 1px; margin-bottom: 18px; 
+            text-align: center; border-bottom: 1px dashed var(--border-dim); 
+            padding-bottom: 10px; 
+        }
+        .cursor {
+            display: inline-block; width: 8px; height: 1em;
+            background: var(--accent-cyan); vertical-align: text-bottom;
+            animation: blink 1s steps(1) infinite; margin-left: 4px;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .portal-title { 
+            font-family: var(--cad-font); font-size: clamp(2rem, 4.5vw, 2.8rem); 
+            color: var(--accent-amber);
+            letter-spacing: 2px; text-align: center; margin: 8px 0 6px; 
+        }
+        .portal-subtitle { 
+            font-family: var(--cad-font); color: var(--text-muted); font-size: 0.88rem; 
+            letter-spacing: 1.5px; text-transform: uppercase; text-align: center; 
+            margin-bottom: 32px; 
+        }
+        .portal-highlight { color: var(--accent-cyan); font-weight: bold; }
+
+        /* ========================================================================
+           BOTONES OCULTOS (Para otros casos / uso futuro)
+           ======================================================================== */
+        .oculto-otros-casos {
+            display: none !important;
+        }
+
+        /* ========================================================================
+           GALERÍA DE PROYECTOS (Estilo Unificado)
+           ======================================================================== */
+        .proyectos-grid { 
+            display: grid; grid-template-columns: 1fr; gap: 36px; 
+            margin-bottom: 36px; 
+        }
+        
+        .proyecto-card { 
+            border: 1px solid var(--border-dim); 
+            border-left: 4px solid var(--accent-cyan);
+            border-radius: var(--radius);
+            background: var(--bg-surface); 
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+        .proyecto-card:hover { border-color: var(--accent-cyan); }
+
+        .proyecto-header { 
+            padding: 18px 22px; border-bottom: 1px dashed var(--border-dim); 
+            background: var(--bg-surface-alt);
+        }
+        .proyecto-header h3 { 
+            font-family: var(--cad-font); color: var(--accent-amber); font-size: 1.15rem; margin-bottom: 4px; 
+        }
+        .proyecto-header p { 
+            font-family: var(--cad-font); color: var(--accent-cyan); font-size: 0.85rem; letter-spacing: 0.5px; 
+        }
+
+        .proyecto-galeria { display: flex; flex-direction: column; gap: 1px; background: var(--border-dim); }
+        .proyecto-galeria .imagen-contenedor { position: relative; overflow: hidden; background: #000; }
+        .proyecto-galeria .imagen-contenedor img { 
+            width: 100%; height: auto; display: block; 
+            transition: transform 0.4s ease, filter 0.4s ease; 
+            cursor: zoom-in; 
+        }
+        .proyecto-galeria .imagen-contenedor:hover img { transform: scale(1.015); filter: brightness(1.08); }
+
+        .etiqueta { 
+            background: rgba(8, 12, 16, 0.88); color: var(--accent-cyan); 
+            border: 1px solid var(--accent-cyan-dim);
+            border-radius: 4px;
+            padding: 4px 12px; font-family: var(--cad-font); font-size: 0.72rem; 
+            font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+            position: absolute; top: 12px; left: 12px; z-index: 2; 
+        }
+
+        /* ========================================================================
+           LIGHTBOX (Visor de imágenes)
+           ======================================================================== */
+        .lightbox-overlay {
+            position: fixed; inset: 0;
+            background: rgba(8, 12, 16, 0.95); z-index: 10000;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+            padding: 20px;
+        }
+        .lightbox-overlay.active { opacity: 1; visibility: visible; }
+        .lightbox-overlay img {
+            max-width: 95%; max-height: 92vh; object-fit: contain;
+            border: 1px solid var(--accent-cyan-dim); border-radius: 4px;
+        }
+        .lightbox-close {
+            position: absolute; top: 20px; right: 30px; color: var(--accent-amber);
+            font-size: 36px; font-family: var(--cad-font);
+            cursor: pointer; line-height: 1; user-select: none;
+        }
+        .lightbox-close:hover { color: var(--accent-cyan); }
+
+        /* Footer terminal */
+        .terminal-footer {
+            margin-top: 24px; 
+            background: var(--bg-surface);
+            border: 1px solid var(--border-dim);
+            border-top: 2px solid var(--accent-cyan-dim);
+            border-radius: var(--radius);
+            padding: 20px;
+            font-family: var(--cad-font); font-size: 0.78rem; color: var(--text-muted);
+            text-align: center; letter-spacing: 0.8px; line-height: 1.8; width: 100%;
+        }
+        .terminal-footer span { color: var(--accent-cyan); }
+    </style>
+</head>
+<body>
+
+  <!-- Menú Superior Unificado -->
+  <nav class="menu-navegacion">
+  
+  
+      <div class="nav-brand">&gt; PORTAL_AEC :: <span>MARIO_MOLINA</span></div>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#sobre-mi">Perfil</a>
+      <a href="proyectos.html" class="active">Proyectos</a>
+      <a href="index.html#servicios">Servicios</a>
+      <a href="bitacora.html">Bitácora</a>
+      <a href="index.html#contacto">Contacto</a>
+    </div>
+  </nav>
+
+<div class="terminal-container">
+    <div class="boot-screen">
+        &gt; LOADING MODULE [PORTFOLIO_RENDER]... OK<br>&gt; ACCESS GRANTED<span class="cursor"></span>
+    </div>
+
+    <h1 class="portal-title">Mis Proyectos</h1>
+    <p class="portal-subtitle">&gt; <span class="portal-highlight">Evolución desde el croquis inicial hasta el render final</span></p>
+
+    <!-- Botones superiores (Ocultos para otros casos) -->
+    <div class="fs-btn-container custom-button-grid oculto-otros-casos">
+        <button class="fs-btn" id="fsToggle" aria-label="Full Screen" title="Activar/Desactivar Pantalla Completa">
+            <span>Full Screen</span>
+        </button>
+        <a href="biografia.html" class="btn-back">[ Biografía ]</a>
+        <a href="index.html#contacto" class="btn-back">[ Contacto ]</a>
+        <a href="index.html" class="btn-back">[ Volver al portal ]</a>
+    </div>
+
+    <!-- Galería de Proyectos -->
+    <div id="galeria-proyectos" class="proyectos-grid">
+        
+        <!-- PROYECTO 1 -->
+        <div class="proyecto-card">
+            <div class="proyecto-header">
+                <h3>Proyecto Residencial y Comercial</h3>
+                <p>Diseño de edificio multifamiliar y comercial - Punta del Este, Uruguay</p>
+            </div>
+            <div class="proyecto-galeria">
+                <div class="imagen-contenedor">
+                    <span class="etiqueta">Dibujo manual</span>
+                    <img src="img/proyecto_pe_00.webp" alt="Dibujo Punta del Este" class="zoom-img">
+                </div>
+                <div class="imagen-contenedor">
+                    <span class="etiqueta">Render diurno</span>
+                    <img src="img/proyecto_pe_01.webp" alt="Render diurno Punta del Este" class="zoom-img">
+                </div>
+                <div class="imagen-contenedor">
+                    <span class="etiqueta">Render atardecer</span>
+                    <img src="img/proyecto_pe_02.webp" alt="Render atardecer Punta del Este" class="zoom-img">
+                </div>
+            </div>
+        </div>
+
+        <!-- PROYECTO 2 -->
+        <div class="proyecto-card">
+            <div class="proyecto-header">
+                <h3>Diseño Residencial</h3>
+                <p>Diseño de Vivienda Unifamiliar - Casa Dufaur, San Isidro (BA)</p>
+            </div>
+            <div class="proyecto-galeria">
+                <div class="imagen-contenedor">
+                    <span class="etiqueta">Dibujo</span>
+                    <img src="img/proyecto_df_00.webp" alt="Dibujo Casa Dufaur" class="zoom-img">
+                </div>
+                <div class="imagen-contenedor">
+                    <span class="etiqueta">Render D</span>
+                    <img src="img/proyecto_df_01.webp" alt="Render Día Casa Dufaur" class="zoom-img">
+                </div>
+                <div class="imagen-contenedor">
+                    <span class="etiqueta">Render N</span>
+                    <img src="img/proyecto_df_02.webp" alt="Render Noche Casa Dufaur" class="zoom-img">
+                </div>
+            </div>
+        </div>
+
+        <!-- PROYECTO 3 -->
+        <div class="proyecto-card">
+            <div class="proyecto-header">
+                <h3>Proyecto Residencial</h3>
+                <p>Diseño de vivienda unifamiliar - Casa Ayacucho, San Isidro (BA)</p>
+            </div>
+            <div class="proyecto-galeria">
+                <div class="imagen-contenedor">
+                    <span class="etiqueta">Dibujo</span>
+                    <img src="img/proyecto_ca_00.webp" alt="Dibujo Casa Ayacucho" class="zoom-img">
+                </div>
+                <div class="imagen-contenedor">
+                    <span class="etiqueta">Render D</span>
+                    <img src="img/proyecto_ca_01.webp" alt="Render Día Casa Ayacucho" class="zoom-img">
+                </div>
+                <div class="imagen-contenedor">
+                    <span class="etiqueta">Render N</span>
+                    <img src="img/proyecto_ca_02.webp" alt="Render Noche Casa Ayacucho" class="zoom-img">
+                </div>
+            </div>
+        </div>
+
+        <!-- PROYECTO 4 -->
+        <div class="proyecto-card">
+            <div class="proyecto-header">
+                <h3>Proyecto Residencial</h3>
+                <p>Diseño de vivienda unifamiliar - Casa Martinez, San Isidro (BA)</p>
+            </div>
+            <div class="proyecto-galeria">
+                <div class="imagen-contenedor">
+                    <span class="etiqueta">Dibujo</span>
+                    <img src="img/proyecto_ct_00.webp" alt="Dibujo Casa Martinez" class="zoom-img">
+                </div>
+                <div class="imagen-contenedor">
+                    <span class="etiqueta">Render D</span>
+                    <img src="img/proyecto_ct_01.webp" alt="Render Día Casa Martinez" class="zoom-img">
+                </div>
+                <div class="imagen-contenedor">
+                    <span class="etiqueta">Render N</span>
+                    <img src="img/proyecto_ct_02.webp" alt="Render Noche Casa Martinez" class="zoom-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botones inferiores (Ocultos para otros casos) -->
+    <div class="center oculto-otros-casos">
+          <a href="biografia.html" class="btn-back">[ Biografía ]</a>
+          <a href="index.html#contacto" class="btn-back">[ Contacto ]</a>
+          <a href="index.html" class="btn-back">[ VOLVER_Al portal ]</a>
+    </div>
+
+    <div class="terminal-footer">
+        &gt; ESTUDIO SCANLABB © <span id="year">2026</span> · DISEÑO Y DIRECCIÓN: MARIO MOLINA<br>
+        &gt; PORTAFOLIO_DE_PROYECTOS_v1.0 · ALL SYSTEMS OPERATIONAL<span class="cursor"></span>
+    </div>
+</div>
+
+<!-- Estructura Lightbox -->
+<div class="lightbox-overlay" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <img src="" alt="Imagen ampliada" id="lightboxImg">
+</div>
+
+<script>
+    // 1. Script para el Lightbox (Zoom de imágenes)
+    document.addEventListener('DOMContentLoaded', () => {
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const zoomImages = document.querySelectorAll('.zoom-img');
+
+        zoomImages.forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add('active');
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) lightbox.classList.remove('active');
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                lightbox.classList.remove('active');
+            }
+        });
+    });
+
+    // 2. Script para FullScreen (Mantenido para uso futuro)
+    const fsToggle = document.getElementById('fsToggle');
+    const docElement = document.documentElement;
+
+    if (fsToggle) {
+        fsToggle.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                if (docElement.requestFullscreen) docElement.requestFullscreen();
+                else if (docElement.mozRequestFullScreen) docElement.mozRequestFullScreen();
+                else if (docElement.webkitRequestFullscreen) docElement.webkitRequestFullscreen();
+                else if (docElement.msRequestFullscreen) docElement.msRequestFullscreen();
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+                else if (document.mozCancelFullScreen) document.mozCancelFullScreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+                else if (document.msExitFullscreen) document.msExitFullscreen();
+            }
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+            if (document.fullscreenElement) fsToggle.classList.add('active');
+            else fsToggle.classList.remove('active');
+        });
+    }
+
+    // 3. Año dinámico del footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
+
+
