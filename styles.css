@@ -200,15 +200,18 @@ body {
   letter-spacing: 2px;
   text-transform: uppercase;
 }
+
+
 .author-role {
   display: block;
   font-family: var(--fuente-cad);
   font-size: .66rem;
   letter-spacing: 1.5px;
   color: var(--color-texto-sub);
-  text-transform: uppercase;
+  text-transform: none; /* Respeta mayúsculas y minúsculas originales */
   margin-top: 2px;
 }
+
 
 .welcome-card {
   margin: 16px auto 6px;
