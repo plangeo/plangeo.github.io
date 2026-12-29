@@ -1,321 +1,129 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mario Molina | Portal AEC · Estudio PlanGeo</title>
-
-<style>
-/* =============================================================================
-   🎛️ PANEL DE CONTROL PARAMÉTRICO
-   ============================================================================= */
-:root {
-  /* --- 1. COLORES --- */
-  --color-acento:        #00E5FF;       /* Cian Neón (Bordes, Números, Iconos) */
-  --color-acento-hover:  #5BF2FF;       /* Cian más claro para interacciones */
-  
-  /* Colores de Texto */
-  --color-texto-titulo:  #FFFFFF;       /* Blanco puro para títulos de botones */
-  --color-texto-sub:     #A5F3FC;       /* Azul acero muy claro para descripciones (Vivo pero legible) */
-  --color-texto-base:    #E2E8F0;       /* Texto general */
-  --color-bienvenida:    #E0FFFF;       /* Color destacado para la tarjeta de bienvenida */
-  
-  /* Fondos */
-  --color-fondo-principal: #050505;
-  --color-fondo-card:    #08090C;
-  --color-borde-fino:    #333333;
-  --color-fondo-btn:     rgba(0, 0, 0, 0.45);
-  --color-fondo-welcome: rgba(0, 229, 255, 0.05);
-
-  /* --- 2. TIEMPO Y DIMENSIONES --- */
-  --tiempo-carrusel:     5s;            /* ⏱️ AJUSTA AQUÍ LOS SEGUNDOS DEL CARRUSEL */
-  
-  --ancho-max-card:      560px;
-  --tamano-logo-hero:    72px;
-  --tamano-titulo-h1:    1.1rem;
-  
-  /* Tipografías */
-  --fuente-web: 'Trebuchet MS', Tahoma, Geneva, Verdana, sans-serif;
-  --fuente-cad: 'Lucida Console', 'Courier New', monospace;
-
-  /* Grilla */
-  --tamano-grid:         20px;
-  --color-grid-linea:    rgba(0, 229, 255, 0.045);
-  --color-grid-mayor:    rgba(0, 229, 255, 0.09);
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-  font-family: var(--fuente-web);
-  background-color: var(--color-fondo-principal);
-  color: var(--color-texto-base);
-  line-height: 1.6;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  padding: 26px 14px 44px;
-  background-image:
-    linear-gradient(var(--color-grid-linea) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid-linea) 1px, transparent 1px),
-    linear-gradient(var(--color-grid-mayor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid-mayor) 1px, transparent 1px);
-  background-size:
-    var(--tamano-grid) var(--tamano-grid),
-    var(--tamano-grid) var(--tamano-grid),
-    calc(var(--tamano-grid) * 5) calc(var(--tamano-grid) * 5),
-    calc(var(--tamano-grid) * 5) calc(var(--tamano-grid) * 5);
-}
-
-.card {
-  width: 100%; max-width: var(--ancho-max-card);
-  background: var(--color-fondo-card);
-  border: 1px solid var(--color-borde-fino);
-  border-top: 5px solid var(--color-acento);
-  border-radius: 6px; overflow: hidden;
-  box-shadow: 0 15px 30px rgba(0,0,0,.5);
-}
-
-/* VISOR */
-.visor {
-  position: relative; width: 100%; aspect-ratio: 16 / 9;
-  background-color: rgba(0, 0, 0, 0.55);
-  border-bottom: 1px solid var(--color-borde-fino);
-}
-.visor img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: opacity .6s ease-in-out;
-}
-.visor::before, .visor::after {
-  content: ''; position: absolute; width: 20px; height: 20px; z-index: 2; pointer-events: none;
-}
-.visor::before { top: -1px; left: -1px; border-top: 2px solid var(--color-acento); border-left: 2px solid var(--color-acento); }
-.visor::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--color-acento); border-right: 2px solid var(--color-acento); }
-
-.visor-tag {
-  position: absolute; top: 10px; right: 10px; z-index: 2;
-  font-family: var(--fuente-cad); font-size: .65rem; letter-spacing: 1px;
-  color: var(--color-acento); background: rgba(0, 0, 0, 0.85);
-  border: 1px solid rgba(0, 229, 255, .4); padding: 4px 8px; border-radius: 2px;
-}
-
-/* IDENTIDAD */
-.identity { text-align: center; padding: 26px 26px 6px; }
-.logo-lockup img {
-  height: var(--tamano-logo-hero); width: auto; display: block; margin: 0 auto;
-  filter: drop-shadow(0 4px 10px rgba(0,0,0,.7)); transition: transform .3s ease;
-}
-.logo-lockup:hover img { transform: scale(1.03); filter: drop-shadow(0 0 16px rgba(0, 229, 255, .45)); }
-
-.portal-tag {
-  font-family: var(--fuente-cad); font-size: .68rem; letter-spacing: 3px;
-  color: var(--color-acento); text-transform: uppercase; margin-bottom: 10px; opacity: .85;
-}
-.portal-tag .cursor {
-  display: inline-block; width: 7px; height: 1em; background: var(--color-acento);
-  vertical-align: text-bottom; margin-left: 4px; animation: blink 1s steps(1) infinite;
-}
-@keyframes blink { 50% { opacity: 0; } }
-
-.hero-title {
-  font-size: var(--tamano-titulo-h1); font-weight: bold; color: var(--color-texto-base);
-  letter-spacing: 2px; text-transform: uppercase; line-height: 1.2;
-}
-.hero-tagline {
-  display: inline-block; margin-top: 10px; font-family: var(--fuente-cad); font-size: .72rem;
-  color: var(--color-acento); letter-spacing: 1px;
-  border-left: 2px solid var(--color-acento); border-right: 2px solid var(--color-acento);
-  padding: 4px 12px;
-}
-
-/* BIENVENIDA */
-.welcome-card {
-  margin: 16px auto; padding: 16px;
-  background: var(--color-fondo-welcome);
-  border: 1px solid rgba(0, 229, 255, 0.2);
-  border-radius: 4px; text-align: left;
-}
-.welcome-text {
-  font-size: 0.85rem; color: var(--color-bienvenida); line-height: 1.5;
-}
-
-.hero-author { margin-top: 16px; }
-.author-name {
-  display: block; font-size: 1.1rem; font-weight: bold;
-  color: var(--color-texto-base); letter-spacing: 2px; text-transform: uppercase;
-}
-.author-role {
-  display: block; font-family: var(--fuente-cad); font-size: .68rem;
-  letter-spacing: 2px; color: var(--color-texto-sub); text-transform: uppercase;
-}
-
-/* BOTONES */
-.links { padding: 22px 24px 10px; display: flex; flex-direction: column; gap: 12px; }
-.link-btn {
-  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
-  background: var(--color-fondo-btn); border: 1px solid var(--color-borde-fino);
-  border-radius: 4px; text-decoration: none; color: var(--color-texto-base);
-  font-family: var(--fuente-cad); font-size: .82rem; letter-spacing: 1px;
-  transition: all .25s ease;
-}
-.link-btn:hover {
-  border-color: var(--color-acento); color: #fff; transform: translateY(-2px);
-  box-shadow: 0 0 14px rgba(0, 229, 255, .25), 0 8px 20px rgba(0,0,0,.5);
-}
-
-/* ESTILO VIVO PARA LINKS */
-.link-num { color: var(--color-acento); font-weight: bold; min-width: 20px; }
-.link-info { flex: 1; min-width: 0; }
-.link-title { 
-  display: block; font-weight: bold; color: var(--color-texto-titulo); margin-bottom: 2px; 
-}
-.link-sub {
-  display: block; font-size: .72rem; 
-  color: var(--color-texto-sub); /* Color vivo para subtítulos */
-  white-space: normal; line-height: 1.3;
-}
-.link-arrow { color: var(--color-acento); transition: transform .25s; }
-.link-btn:hover .link-arrow { transform: translateX(5px); }
-
-/* WHATSAPP */
-.link-btn.wa { border-color: rgba(37, 211, 102, .35); }
-.link-btn.wa:hover {
-  border-color: #25D366;
-  box-shadow: 0 0 14px rgba(37, 211, 102, .25), 0 8px 20px rgba(0,0,0,.5);
-}
-.link-btn.wa .link-num, .link-btn.wa .link-arrow { color: #25D366; }
-.link-btn.wa .link-title { color: #fff; }
-.link-btn.wa .link-sub { color: #86EFAC; } /* Verde claro para sub de WA */
-
-/* FOOTER */
-.terminal-footer {
-  margin-top: 22px; padding: 16px 20px 24px;
-  border-top: 1px dashed var(--color-borde-fino); text-align: center;
-  font-family: var(--fuente-cad); font-size: .65rem;
-  letter-spacing: 1px; color: var(--color-texto-sub); line-height: 1.9;
-}
-.terminal-footer b { color: var(--color-acento); font-weight: normal; }
-
-@media (max-width: 480px) {
-  body { padding: 12px 8px 30px; }
-  :root { --tamano-logo-hero: 56px; --tamano-titulo-h1: .95rem; }
-  .identity { padding: 20px 16px 4px; }
-  .links { padding: 18px 14px 8px; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal AEC · Mario Molina · Diseñador · Constructor Civil · Geomático · PlanGeo </title>
+  <meta name="description" content="Portal AEC de Mario Molina. Ecosistema unificado de PlanGeo Ingeniería Digital y ScanLabb." />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-<main class="card">
-  <figure class="visor" aria-label="Portada de proyectos PlanGeo">
-    <img id="imgPortada" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fm=webp&w=1200&q=70" alt="Render" fetchpriority="high" decoding="async">
-    <span class="visor-tag">&gt; PORTADA :: MODELO_01 [1:1]</span>
-  </figure>
+<div class="card">
+  <div class="visor" aria-label="Visor de proyectos PlanGeo">
+    <img id="imgPortada" src="renders/render_001.webp" alt="Render PlanGeo" fetchpriority="high" decoding="async" />
+    <span id="visorTag" class="visor-tag">&gt; 01/08 :: DIGITALIZACION_CAD_GIS</span>
+    <span class="visor-status">SYS: ONLINE · ECOSISTEMA AEC</span>
+  </div>
 
-  <header class="identity">
+  <div class="caja-identidad">
     <div class="logo-lockup">
-      <img src="logos/plangeo_.png" alt="Logo PlanGeo" width="340" height="72" fetchpriority="high" />
+      <img src="logos/plangeo_.png" alt="Logo PlanGeo Ingeniería Digital" width="340" height="72" fetchpriority="high" />
     </div>
-       <span class="author-role">PlanGeo Ingeniería Digital AEC</span>
-    <p>·</p>    
-    <p class="portal-tag">&gt; PORTAL_AEC<span class="cursor"></span></p>
-    <h1 class="hero-title">Ingeniería · Arquitectura · Construcción</h1>
-    <p class="hero-tagline">Planos · 3D · Digitalización · Sistemas · Web</p>
+    <span class="brand-umbrella">PlanGeo Ingeniería Digital</span>
+    <p class="portal-tag">&gt; PORTAL_AEC · HUB CENTRAL<span class="cursor"></span></p>
     
+    <h1 class="hero-title">Ingeniería · Geomática · Tecnología</h1>
+    <p class="hero-tagline">Diseño Civil · Obras · GIS · Digitalización · Sistemas &amp; Web</p>
     
-       <div class="hero-author">
+    <div class="hero-author">
       <span class="author-name">Mario Molina</span>
-      <span class="author-role">Diseño y Dirección</span>
+      <span class="author-role">Constructor Civil especialista en SIG / Geomática y Sistemas IT</span>
     </div>
     
-    
-     
     <div class="welcome-card">
       <p class="welcome-text">
-        Bienvenido al <strong>Portal AEC</strong>. Punto de acceso unificado de todos mis servicios de diseño, 
-        digitalización de planos, sistemas IT y desarrollo web.<br>
-        Más de 35 años de trayectoria volcados en un ecosistema digital propio.
+        Bienvenido al <strong>Portal AEC de PlanGeo</strong>. Punto de acceso unificado donde convergen 
+        la ingeniería civil, el análisis geoespacial y el desarrollo tecnológico.<br />
+        Integrando el dato físico y territorial con soluciones digitales a medida.
       </p>
-      <p style="margin-top:10px; font-size:0.8em; color:var(--color-texto-sub)">
-        📍 <span style="color:#fff">25 de Mayo, Buenos Aires, Argentina.</span> · 🌎  <strong> plangeo.github.io </strong>
-      </p>   
+      <div class="welcome-meta">
+        <span>📍 <strong style="color:#fff">25 de Mayo, Buenos Aires, AR</strong></span>
+        <span>🌎 <strong style="color:var(--color-acento)">plangeo.github.io</strong></span>
+      </div>   
     </div>
+  </div>
 
- 
-  </header>
+  <div class="section-label">&gt; SELECCIONE_UNIDAD_OPERATIVA:</div>
 
-  <nav class="links">
-    <a class="link-btn" href="https://scanlabb.github.io" target="_blank" rel="noopener">
+  <div class="links">
+    <a class="link-btn plangeo" href="https://mariomolinacc.github.io" target="_blank" rel="noopener">
       <span class="link-num">01</span>
       <span class="link-info">
-        <span class="link-title">Servicios - Laboratorio ScanLabb</span>
-        <span class="link-sub">Digitalización de planos, mapas, Sistemas IT y Desarrollo Web.</span>  
+        <span class="link-badge">Oficina Técnica &amp; Territorio</span>
+        <span class="link-title">PlanGeo Ingeniería Digital</span>
+        <span class="link-sub">Diseño civil y dirección de proyectos, análisis geoespacial, topografía y geomática (GIS/CAD/BIM).</span>
       </span>
       <span class="link-arrow">→</span>
     </a>
 
-    <a class="link-btn" href="https://mariomolinacc.github.io/" target="_blank" rel="noopener">
+    <a class="link-btn scanlabb" href="https://scanlabb.github.io" target="_blank" rel="noopener">
       <span class="link-num">02</span>
       <span class="link-info">
-        <span class="link-title">Servicios - PlanGeo Oficina Técnica</span>
-        <span class="link-sub">Diseño 3D, Renders, Proyectos y Documentación Técnica.</span>
+        <span class="link-badge">Laboratorio Digital &amp; Software</span>
+        <span class="link-title">ScanLabb · Digitalización e IT</span>
+        <span class="link-sub">Digitalización y vectorización de planos y mapas a CAD/GIS, sistemas IT y desarrollo web con visores 2D/3D.</span>  
       </span>
       <span class="link-arrow">→</span>
     </a>
 
-    <a class="link-btn" href="https://plangeo.github.io/io" target="_blank" rel="noopener">
+    <a class="link-btn perfil" href="https://plangeo.github.io/io" target="_blank" rel="noopener">
       <span class="link-num">03</span>
       <span class="link-info">
-        <span class="link-title">Mario Molina - Perfil Profesional</span>
-        <span class="link-sub">Trayectoria, Diseño y Dirección de proyectos.</span>
+        <span class="link-title">Mario Molina · Trayectoria y Credenciales</span>
+        <span class="link-sub">35+ años desarrollando proyectos civiles e industriales (Arcor, Philips, Whirlpool, Philco, Daewoo, NewSan) y gestión digital.</span>
       </span>
       <span class="link-arrow">→</span>
     </a>
 
-    <a class="link-btn wa" href="https://wa.me/5492345446330?text=Hola%20Mario,%20necesito%20informaci%C3%B3n" target="_blank" rel="noopener">
+
+    <a class="link-btn wa" href="https://wa.me" target="_blank" rel="noopener">
       <span class="link-num">04</span>
       <span class="link-info">
-        <span class="link-title">WhatsApp Directo</span>
-        <span class="link-sub">+54 9 2345 44-6330</span>
+        <span class="link-title">Consulta Técnica · WhatsApp Directo</span>
+        <span class="link-sub">+54 9 2345 44-6330 · Atención directa y presupuestos</span>
       </span>
       <span class="link-arrow">→</span>
     </a>
-  </nav>
+  </div>
 
-  <footer class="terminal-footer">
-    &gt; © 2026 · MARIO MOLINA - PORTAL AEC<br>
-    &gt; · PLANGEO · SCANLABB · 25 DE MAYO (PBA)<br>
-    &gt; <b>plangeo.github.io</b>
-  </footer>
-</main>
+  <div class="terminal-footer">
+    &gt; © 2026 · <b>PLANGEO INGENIERÍA DIGITAL</b> · PORTAL AEC<br />
+    &gt; UNIDADES: PLANGEO (OBRAS &amp; GIS) · SCANLABB (LAB DIGITAL &amp; IT)<br />
+    &gt; CALLE 11 N°1065 · 25 DE MAYO (PBA) · ARGENTINA
+  </div>
+</div>
 
 <script>
 (function () {
-  const imagenes = [
-    'renders/render_001.webp',
-    'renders/render_002.webp',
-    'renders/render_003.webp',
-    'renders/render_004.webp',
-    'renders/render_005.webp',
-    'renders/render_006.webp',
-  
+  const slides = [
+
+    { src: 'renders/render_001.webp', tag: '> 01/08 :: DISENO_RESIDENCIAL_3D' },
+    { src: 'renders/render_002.webp', tag: '> 02/08 :: VISUALIZACION_URBANA' },
+    { src: 'renders/render_003.webp', tag: '> 03/08 :: GEOMATICA_Y_CARTOGRAFIA' },
+    { src: 'renders/render_004.webp', tag: '> 04/08 :: DIGITALIZACION DE ARCHIVOS EN PAPEL A CAD_GIS BIM' },
+    { src: 'renders/render_005.webp', tag: '> 05/08 :: ARQUITECTURA_INTERIOR_3D' },
+    { src: 'renders/render_006.webp', tag: '> 06/08 :: DIRECCION_TECNICA_OBRAS' },
+    { src: 'renders/render_007.webp', tag: '> 07/08 :: PROYECTO_CIVIL 3D_VIVIENDA' },
+    { src: 'renders/render_008.webp', tag: '> 08/08 :: MODELADO_3D_INTERIOR' }
   ];
-  imagenes.forEach(src => { const i = new Image(); i.src = src; });
+
+  slides.forEach(item => { const i = new Image(); i.src = item.src; });
   
   let idx = 0;
   const imgElement = document.getElementById('imgPortada');
+  const tagElement = document.getElementById('visorTag');
   
-  // LECTURA PARAMÉTRICA DEL TIEMPO
   const styleRoot = getComputedStyle(document.documentElement);
-  const tiempoStr = styleRoot.getPropertyValue('--tiempo-carrusel').trim(); // Ej: "5s"
-  const segundos = parseFloat(tiempoStr); 
-  const milisegundos = segundos * 1000;
+  const tiempoStr = styleRoot.getPropertyValue('--tiempo-carrusel').trim();
+  const milisegundos = (parseFloat(tiempoStr) || 5) * 1000;
 
   function rotarImagen() {
-    idx = (idx + 1) % imagenes.length;
+    idx = (idx + 1) % slides.length;
     imgElement.style.opacity = 0;
     setTimeout(() => {
-      imgElement.src = imagenes[idx];
+      imgElement.src = slides[idx].src;
+      tagElement.textContent = slides[idx].tag;
       imgElement.onload = () => { imgElement.style.opacity = 1; };
     }, 600);
   }
@@ -324,22 +132,6 @@ body {
 })();
 </script>
 
-<!-- Recordatorio de lo que es cada imagen del script  - No borrar ) 
-
-(function () {
-  const imagenes = [
-    'renders/render_001.webp',  - Digitalización - Planos - Mapas -> CAD/GIS
-    'renders/render_002.webp',  - Render arquitectónico - Vivienda Unifamiliar I
-    'renders/render_003.webp',  - Visualización Urbana Aerea 
-    'renders/render_004.webp',  - GIS - Cartografia y Mapas
-    'renders/render_005.webp',  - Arquitectura interior I - Visualización 3D
-    'renders/render_006.webp',  - OBRAS - Dirección Técnica
-    'renders/render_007.webp',  - Render arquitectónico - Vivienda Unifamiliar II
-    'renders/render_008.webp',  - Arquitectura interior II - Visualización 3D
- 
-   ];
-
--->
-
 </body>
 </html>
+
