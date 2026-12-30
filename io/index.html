@@ -3,24 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mario Molina - Diseñador y Constructor Civil | Planos · Proyectos · Diseño 3D · Portal AEC · </title>
+  <title>Mario Molina - Diseñador y Constructor Civil | Planos · Proyectos · Diseño 3D · Portal AEC · PlanGeo</title>
   <style>
     /* ===========================================================================
-       SISTEMA VISUAL PORTAL AEC · ESTUDIO SCANLABB · PERSONALIZADO · NO MODIFICAR
+       SISTEMA VISUAL PORTAL AEC · ESTUDIO PLANGEO · PERSONALIZADO · NO MODIFICAR
        =========================================================================== */
     :root {
+      /* ===========================================================================
+         🎨 COLORES Y BASE (Identidad visual)
+         =========================================================================== */
       --bg-main: #080c10;
       --bg-surface: #0d131a;
       --bg-surface-alt: #121a24;
       --cyan: #22d3ee;
       --cyan-dim: #0e7490;
-      --yellow: #ffffff;          /** ---  -yellow: #facc15;  ---- **/
+      --yellow: #ffffff;
       --text-light: #cbd5e1;
       --text-muted: #7b8b9e;
       --border: #1e293b;
       --radius: 6px;
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+      /* ===========================================================================
+         🎛️ PANEL DE CONTROL DE TIPOGRAFÍA HERO (Ajustes rápidos centralizados)
+         -------------------------------------------------------------------------
+         Formato: clamp(MÍNIMO, ESCALABLE (vw), MÁXIMO)
+         - MÍNIMO  → Tamaño en celulares (no baja de esto)
+         - ESCALABLE → Cómo crece el texto según el ancho de pantalla (vw = % del ancho)
+         - MÁXIMO  → Tope en pantallas grandes
+         =========================================================================== */
+      
+      /* Tamaño del Nombre (H1) */
+  /**   --hero-h1-size: clamp(2.2rem, 4.8vw, 3.2rem);    /* (2.2rem, 4.8vw, 3.2rem) **/ 
+         --hero-h1-size: clamp(1.5rem, 2.5vw + 1rem, 2.0rem);    /* (1.5rem, 2.5vw + 1rem, 2.4rem)) **/ 
+
+      
+      /* Tamaño del Subtítulo Principal (Constructor Civil...) */
+      --hero-sub-main-size: clamp(1.1rem, 2.2vw, 1.3rem);
+      
+      /* Tamaño de los Roles (Especialista en...) */
+      --hero-sub-roles-size: clamp(0.85rem, 1.5vw, 1.0rem);
+      
+      /* Espaciado inferior del bloque de texto (separación del botón) */
+      --hero-text-spacing: 24px;
+
+      /* ===========================================================================
+         🎛️ PANEL DE CONTROL DEL CARRUSEL HERO
+         =========================================================================== */
+      --hero-min-height: 520px;
+      --hero-min-height-mobile: 480px;
     }
 
     html { scroll-behavior: smooth; }
@@ -86,20 +118,20 @@
     }
 
     /* =========================================================
-       LOGO SCANLABB (SVG inline · color controlado por CSS)
+       LOGO PLANGEO (Imagen · color controlado por CSS)
        ========================================================= */
-    .logo-scanlabb {
+    .logo-plangeo {
       display: inline-flex; align-items: center;
-      color: var(--cyan); text-decoration: none;
+      text-decoration: none;
     }
-    .logo-scanlabb svg { height: 22px; width: auto; display: block; }
-    .logo-scanlabb:hover { filter: drop-shadow(0 0 6px rgba(34,211,238,0.65)); }
+    .logo-plangeo img { height: 26px; width: auto; display: block; }
+    .logo-plangeo:hover { filter: drop-shadow(0 0 6px rgba(34,211,238,0.65)); }
 
     /* =========================================================
-       HERO CON CARRUSEL (PORTAL AEC)
+       HERO CON CARRUSEL (PORTAL AEC · CONCEPTO HUB)
        ========================================================= */
     .hero-aec {
-      position: relative; width: 100%; min-height: 520px;
+      position: relative; width: 100%; min-height: var(--hero-min-height);
       background: var(--bg-surface);
       border: 1px solid var(--cyan-dim);
       border-left: 4px solid var(--cyan);
@@ -147,14 +179,16 @@
       box-shadow: 0 0 8px #22c55e;
     }
 
-    /* ========================================================================================
-       HERO · CONTENIDO PRINCIPAL — BLOQUE PARAMÉTRICO UNIFICADO - PERSONALIZADO · NO MODIFICAR
-       ======================================================================================== */
+    /* Ocultar elementos en móviles para ahorrar espacio */
+    @media (max-width: 768px) {
+      .hide-mobile { display: none !important; }
+    }
 
-    /* [E0 · CONTENEDOR] */
+    /* ========================================================================================
+       HERO · CONTENIDO PRINCIPAL — BLOQUE PARAMÉTRICO UNIFICADO
+       ======================================================================================== */
     .hero-content { position: relative; z-index: 3; padding: 4.5rem 2.5rem 3.5rem; max-width: 820px; }
 
-    /* [E1 · TAG PORTAL] */
     .hero-portal-tag {
       display: inline-block;
       font-family: var(--font-mono); font-size: 0.88rem; font-weight: 700;
@@ -164,56 +198,34 @@
     }
     .hero-portal-tag span { color: var(--yellow); }
 
-
-
-
-    /* [E2 · H1 "Mario Molina"] */
-      .hero-content h1 {
-      font-size: clamp(2.2rem, 4.8vw, 2.3rem);  /* ← 2.2rem, 4.8vw, 3.2rem */
+    /* [E2 · H1 "Mario Molina"] — Lee del Panel de Control */
+    .hero-content h1 {
+      font-size: var(--hero-h1-size);
       line-height: 1.1;
       font-weight: 800;
-      color: #ffffff;   /* ← Cambiado de cyan a blanco */
-      line-height: 1.1;
+      color: #ffffff;
       letter-spacing: -0.01em;
       margin-bottom: 2px;
     }
 
-
-
-    /* [E3 · SUBTÍTULO PRINCIPAL] */
+    /* [E3 · SUBTÍTULO PRINCIPAL] — Lee del Panel de Control */
     .hero-subtitle-main {
-      font-size: clamp(1.1rem, 2.2vw, 1.2rem);
+      font-size: var(--hero-sub-main-size);
       font-weight: 600;
       color: #ffffff;
       margin-bottom: 8px;
     }
 
-    /* [E4 · ROLES] */
+    /* [E4 · ROLES] — Lee del Panel de Control */
     .hero-subtitle-roles {
       font-family: var(--font-mono);
-      font-size: clamp(0.85rem, 1.5vw, 0.95rem);
-      /* CAMBIA EL COLOR AQUÍ DIRECTAMENTE (ej: #facc15, white #ffffff, #22d3ee, #00ff00) */
+      font-size: var(--hero-sub-roles-size);
       color: #ffffff;
-      margin-bottom: 24px;
+      margin-bottom: var(--hero-text-spacing);
     }
 
-    /* [E5 · FILA DE ACCIONES] */
     .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 
-    /* [E5a · BOTÓN PRIMARIO] */
-    .btn-aec-primary {
-      display: inline-block; padding: 12px 24px;
-      background: var(--cyan); color: var(--bg-main);
-      font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem;
-      text-decoration: none; border-radius: 4px; border: 1px solid var(--cyan);
-      transition: all 0.25s ease;
-    }
-    .btn-aec-primary:hover {
-      background: var(--yellow); border-color: var(--yellow);
-      color: var(--bg-main); transform: translateY(-2px);
-    }
-
-    /* [E5b · BOTÓN SECUNDARIO] */
     .btn-aec-secondary {
       display: inline-block; padding: 12px 24px;
       background: rgba(13,19,26,0.8); color: var(--cyan);
@@ -226,7 +238,6 @@
       transform: translateY(-2px);
     }
 
-    /* [E6 · RESPONSIVE del contenido] */
     @media (max-width: 640px) { .hero-content { padding: 4rem 1.25rem 4.2rem; } }
 
     /* =========================================================
@@ -268,7 +279,7 @@
     .hero-arrow:hover { background: var(--cyan); color: var(--bg-main); }
 
     @media (max-width: 640px) {
-      .hero-aec { min-height: 480px; }
+      .hero-aec { min-height: var(--hero-min-height-mobile); }
       .hero-footer-bar { flex-direction: column; gap: 8px; align-items: flex-start; }
     }
 
@@ -439,7 +450,6 @@
       .pmm-aside { position: static; }
     }
 
-    /* Educación e Infografías */
     .pmm-education-section {
       margin-top: 2.25rem; padding-top: 2rem;
       border-top: 1px dashed var(--cyan-dim);
@@ -654,54 +664,24 @@
   <div class="container">
 
     <!-- =========================================================
-         HERO CON CARRUSEL (PORTAL AEC · MARIO MOLINA)
+         HERO CON CARRUSEL (PORTAL AEC · CONCEPTO HUB PLANGEO)
          ========================================================= -->
     <header class="hero-aec" id="inicio">
 
-
-
       <div class="hero-topbar">
         <div class="hero-status">
-          <!-- LOGO SCANLABB (SVG inline · color cyan por CSS) -->
-          <a href="#inicio" class="logo-scanlabb" aria-label="Estudio ScanLabb">
-            <svg viewBox="0 0 270 64" role="img" aria-hidden="true">
-              <g fill="none" stroke="currentColor" stroke-linecap="round">
-                <circle cx="32" cy="10" r="6" stroke-width="3"/>
-                <circle cx="32" cy="10" r="2" fill="currentColor" stroke="none"/>
-                <path d="M32 16 L16 50" stroke-width="4.5"/>
-                <path d="M32 16 L48 50" stroke-width="4.5"/>
-                <path d="M16 50 L13 58" stroke-width="2.5"/>
-                <path d="M48 50 L51 58" stroke-width="2.5"/>
-                <path d="M13 58 Q32 70 51 58" stroke-width="3"/>
-              </g>
-              <text x="70" y="47"
-                    font-family="'Segoe UI', system-ui, sans-serif"
-                    font-size="37" font-weight="800" letter-spacing="-1.5"
-                    fill="currentColor">ScanLabb</text>
-              <rect x="70" y="55" width="196" height="2.5" rx="1.25"
-                    fill="currentColor" opacity="0.9"/>
-            </svg>
+          <!-- LOGO PLANGEO -->
+          <a href="#inicio" class="logo-plangeo" aria-label="PlanGeo Ingeniería Digital">
+            <img src="logos/plangeo_.webp" alt="Logo PlanGeo Ingeniería Digital" fetchpriority="high" />
           </a>
           <span class="status-dot"></span>
-          <span>ONLINE</span>      <!-- Este textp se debe ocultar en moviles - quita espacio de pantalla -->
+          <span class="hide-mobile">ONLINE</span>
         </div>
-        <div>[ CAD/GIS/BIM ]</div>      <!-- Este texto se debe ocultar en moviles  - quita espacio -->
+        <div class="hide-mobile">[ CAD/GIS/BIM ]</div>
       </div>
 
-
-
-      <!-- Slides de proyectos -->
-      <div class="hero-slides">
-        <div class="hero-slide active" data-caption="RENDER_01 :: Edificio multifamiliar y comercial - Punta del Este, Uruguay">
-          <img src="img/proyecto_pe_01.webp" alt="Edificio multifamiliar y comercial - Punta del Este" />
-        </div>
-        <div class="hero-slide" data-caption="RENDER_02 :: Proyecto Casa Dufaur - San Isidro, Buenos Aires">
-          <img src="img/proyecto_df_01.webp" alt="Proyecto Casa Dufaur, San Isidro" />
-        </div>
-        <div class="hero-slide" data-caption="RENDER_03 :: Proyecto Casa Ayacucho - San Isidro, Buenos Aires">
-          <img src="img/proyecto_ca_01.webp" alt="Proyecto Casa Ayacucho, San Isidro" />
-        </div>
-      </div>
+      <!-- Slides de proyectos (Generados dinámicamente desde la lista en JS) -->
+      <div class="hero-slides"></div>
 
       <div class="hero-overlay"></div>
 
@@ -709,8 +689,10 @@
       <div class="hero-content">
         <div class="hero-portal-tag">&gt; <span>PORTAL_AEC_</span> · INGENIERÍA · ARQUITECTURA · CONSTRUCCIÓN</div>
         <h1>Mario Molina</h1>
-        <p class="hero-subtitle-main">Constructor Civil e Informático</p>
-        <p class="hero-subtitle-roles">Especialista en Diseño Civil, Análisis Geoespacial y Geomática </p>
+     <!--  <p class="hero-subtitle-main">Diseño y Dirección de Proyectos</p>  -->
+          <p class="hero-subtitle-roles"> <strong>Diseño y Dirección</strong> <br>
+                                         Constructor Civil e Informático especialista <br> 
+                                         en Diseño, Análisis Geoespacial y Geomática</p>
         <div class="hero-actions">
           <a href="#servicios" class="btn-aec-secondary"> + Ver servicios</a>
         </div>
@@ -719,14 +701,10 @@
       <!-- Barra inferior de controles del carrusel -->
       <div class="hero-footer-bar">
         <div class="hero-caption" id="heroCaption">
-          <strong>RENDER_01 ::</strong> Edificio multifamiliar y comercial - Punta del Este, Uruguay
+          <!-- Se llena dinámicamente con JS -->
         </div>
         <div class="hero-controls">
-          <div class="hero-dots" id="heroDots">
-            <button class="hero-dot active" aria-label="Proyecto 1" data-index="0"></button>
-            <button class="hero-dot" aria-label="Proyecto 2" data-index="1"></button>
-            <button class="hero-dot" aria-label="Proyecto 3" data-index="2"></button>
-          </div>
+          <div class="hero-dots" id="heroDots"></div>
           <button class="hero-arrow" id="heroPrev" aria-label="Anterior">&lt;</button>
           <button class="hero-arrow" id="heroNext" aria-label="Siguiente">&gt;</button>
         </div>
@@ -750,7 +728,6 @@
       </div>
     </div>
 
-
     <!-- =========================================================
          SECCIÓN: PERFIL PROFESIONAL, TRAYECTORIA Y EDUCACIÓN
          ========================================================= -->
@@ -763,26 +740,18 @@
             <strong>Mario Molina </strong>es un profesional argentino con mas de 35 años de trayectoria
             del ámbito de la ingeniería, arquitectura e industria. A lo largo de su carrera se ha desempeñado en posiciones de
             liderazgo técnico y gerencial como — Diseñador, Gerente de Ingeniería y Director de Proyectos y Obras —, para grandes 
-            empresas líderes como Arcor, Philips, Whirlpool, Peabody y Philco, donde ha desarrollado proyectos de ingeniería.  </p>
-             <p>
-             Asimismo, ha liderado proyectos de reconversión de activos industriales para firmas como Daewoo, NewSan y Midas. 
-             Desde 2023 dirige ScanLabb y PlanGeo estudios especializados en diseño y servicios digitales. </p>
-
-             <p><strong> Rol principal</strong><br>
-                 Su perfil actual se define como <strong>— Diseñador Civil y Director Digital de Proyectos —</strong>.
-                 Su labor es integrar sistemas CAD/CAE/GIS/BIM, Geomática y Desarrollo Web, que estructuran 
-                 — el sistemas de información de ingeniería — de las empresas y organizaciones actuales.</p>
-          <!--       
-             <p><strong> Perfil académico</strong><br>
-                 Posee el título de Constructor Civil (MEyJ, 1986), que lo habilita para la firma de proyectos 
-                 de diseño civil, estructural y dirección de obras de infraestructura. <br>
-                 Es Programador Informático (INH-BA, 1998), con competencias en desarrollo de software, bases de datos e 
-                 infraestructura IT (INH-BA, 1999). </p>
-              <P> 
-                  Complementariamente, tiene especializaciones en Análisis Geoespacial, SIG y Geomática (FADU-UBA, 2004) y 
-                  en Ingenieria de Sistemas IT (MCSE-1999), aplicados a la ingeniería, arquitectura e infraestructura.
-               </p>
-         -->
+            empresas líderes como Arcor, Philips, Whirlpool, Peabody y Philco, donde ha desarrollado proyectos de ingeniería.
+          </p>
+          <p>
+            Asimismo, ha liderado proyectos de reconversión de activos industriales para firmas como Daewoo, NewSan y Midas. 
+            Desde 2023 dirige ScanLabb y PlanGeo estudios especializados en diseño y servicios digitales.
+          </p>
+          <p>
+            <strong> Rol principal</strong><br>
+            Su perfil actual se define como <strong>— Diseñador Civil y Director Digital de Proyectos —</strong>.
+            Su labor es integrar sistemas CAD/CAE/GIS/BIM, Geomática y Desarrollo Web, que estructuran 
+            el sistemas de información de ingeniería de las empresas y organizaciones actuales.
+          </p>
 
           <ul class="pmm-tags" aria-label="Áreas clave">
             <li>Ingeniería y Tecnología</li>
@@ -800,13 +769,10 @@
           <article class="pmm-card">
             <h3>Reseña y trayectoria corporativa</h3>
             <p>
-            Inició su trayectoria profesional como dibujante, ilustrador y proyectista arquitectónico empleando métodos tradicionales como
-             tableros y tecnígrafos. En el año 1992, comienza su especialización progresiva en sistemas CAD y CAE (diseño e
-             ingeniería), tecnología GIS (2004) e integración BIM en los ultimos años, procesos sustentados
-             por una formación académica continua y en proyectos ejecutados en multinacionales.
+              Inició su trayectoria profesional como dibujante e ilustrador arquitectónico empleando métodos tradicionales como
+              tableros y tecnígrafos. En el año 1992, comienza su especialización progresiva en sistemas CAD/CAE (diseño e
+              ingeniería), tecnología GIS (2004) e integración BIM (2017), aplicados en proyectos ejecutados en empresas multinacionales.
             </p>
-
-
             <p>
               En su experiencia corporativa (1988–2002) ha desarrollado proyectos de ingeniería para grandes
               compañías de prestigio —como <strong>Arcor</strong> (proyecto complejo industrial en San
@@ -824,11 +790,11 @@
               firmas de primer nivel, incluyendo <strong>Daewoo, NewSan y Midas</strong> en mercados de Brasil, Chile,
               China y Corea del Sur, además de asesorar a inversores locales y del exterior.
             </p>
-             <p>
-            🚀 Presente: Estudio ScanLabb y PlanGeo Ingeniería<br>
-             Dirige los estudios especializados en diseño, digitalización y gestión inteligente de
-             documentación técnica (planos, mapas) mediante plataformas web de visualización 2D y 3D. 
-             Asimismo, desarrolla sitios web de uso general para diversos sectores económicos, particulares e instituciones.
+            <p>
+              🚀 Presente: Estudio ScanLabb y PlanGeo Ingeniería<br>
+              Dirige los estudios especializados en diseño, digitalización y gestión inteligente de
+              documentación técnica (planos, mapas) mediante plataformas web de visualización 2D y 3D. 
+              Asimismo, desarrolla sitios web de uso general para diversos sectores económicos, particulares e instituciones.
             </p>
           </article>
 
@@ -877,48 +843,42 @@
             <dl class="pmm-summary">
               <div class="pmm-summary-row">
                 <dt>Rol principal</dt>
-                <dd>Constructor Civil e Informático, especializado en Diseño Civil, GIS/CAD/BIM y Geomática, Ingeniería IT 
-                    y Desarrollo Web, aplicados a la ingenieria e infraestructura.</dd>
+                <dd>Diseñador Civil y Gestor Digital de Proyectos. Integra Sistemas IT/CAD/BIM/GIS, Geomática y 
+                     Desarrollo Web, aplicados a la ingenieria e infraestructura.</dd>
               </div>
               <div class="pmm-summary-row">
                 <dt>Perfil académico</dt>
                 <dd>— Posee el título de Constructor Civil, emitido por el Ministerio de Educación y
                   Justicia de la Nación en 1986. Lo habilita para la firma de proyectos de diseño civil, 
                   estructural y dirección de obras de infraestructura.</dd>
-                   <dd>
-                  — Ademas, es Analista Programador Informático (INH-BA, 1998), con competencias en desarrollo de software, 
-                  bases de datos e infraestructura IT (INH-BA, 1999). 
-                  </dd>
+                <dd>— Ademas, es Analista Programador Informático (INH-BA, 1998), con competencias en desarrollo de software, 
+                  bases de datos e infraestructura IT (INH-BA, 1999).</dd>
               </div>
 
+              <div class="pmm-subblock">
+                <h4>Especializaciones complementarias</h4>
+                <ul class="pmm-specs">
+                  <li>
+                    <strong>Especialización en análisis geoespacial y territorial (SIG) y geomática</strong>
+                    <span>FADU – UBA – 2004</span>
+                  </li>
+                  <li>
+                    <strong>Especialización en Termofísica</strong>
+                    <span>Centro de Investigación POLO – UFSC – SC, Brasil – 2007</span>
+                  </li>
+                  <li>
+                    <strong>Ingeniería de sistemas IT (MCSE)</strong>
+                    <span>Ingeniería de sistemas · Instituto New Horizons – Buenos Aires – 1999</span>
+                  </li>
+                </ul>
+              </div>
 
-
-            <div class="pmm-subblock">
-              <h4>Especializaciones complementarias</h4>
-              <ul class="pmm-specs">
-                <li>
-                  <strong>Especialización en análisis geoespacial y territorial (SIG) y geomática</strong>
-                  <span>FADU – UBA – 2004</span>
-                </li>
-                <li>
-                  <strong>Especialización en Termofísica</strong>
-                  <span>Centro de Investigación POLO – UFSC – SC, Brasil – 2007</span>
-                </li>
-                <li>
-                  <strong>Ingeniería de sistemas IT (MCSE)</strong>
-                  <span>Ingeniería de sistemas · Instituto New Horizons – Buenos Aires – 1999</span>
-                </li>
-              </ul>
-            </div>
-            <p> </p>
-
-                 <div class="pmm-summary-row">
+              <div class="pmm-summary-row">
                 <dt>Trayectoria</dt>
                 <dd>Más de tres décadas de experiencia profesional en el diseño y la ejecución de
                   infraestructuras, viviendas, oficinas, naves industriales y depósitos logísticos.</dd>
               </div>
             </dl>
-
           </div>
         </aside>
       </div>
@@ -981,7 +941,7 @@
               <h4>🏛️ <strong>Escuela Nacional de Educación Técnica (ENET)</strong> — 25 de Mayo, BA</h4>
               <span class="pmm-period">1981</span>
             </div>
-            <p class="pmm-edu-degree">Técnico Dibujante Proyectista  — Especialidades: Civil, Mecánico e Industrial</p>
+            <p class="pmm-edu-degree">Técnico Dibujante Proyectista — Especialidades: Civil, Mecánico e Industrial</p>
             <p>Nexo técnico entre ingeniería y fabricación. Crea planos de infraestructura, topografía,
               redes de servicios y otros rubros industriales, incluyendo la gestión documental de los
               sistemas de información de la oficina, planta o empresa.</p>
@@ -1008,30 +968,29 @@
       <h2>Mis Proyectos</h2>
       <div class="galeria-proyectos">
         <div class="proyecto-item">
-          <img src="img/proyecto_pe_01.webp" alt="Edificio multifamiliar y comercial - Punta del Este, Uruguay" class="zoomable" loading="lazy">
+          <img src="renders/render_001.webp" alt="Diseño Residencial 3D" class="zoomable" loading="lazy">
           <div class="proyecto-etiqueta">
             <span>PROYECTO_01 // ARQUITECTURA</span>
-            🏛️ Edificio multifamiliar y comercial - Punta del Este
+            🏛️ Diseño Residencial 3D
           </div>
         </div>
         <div class="proyecto-item">
-          <img src="img/proyecto_df_01.webp" alt="Proyecto Casa Dufaur, San Isidro (BA)" class="zoomable" loading="lazy">
+          <img src="renders/render_002.webp" alt="Visualización Urbana" class="zoomable" loading="lazy">
           <div class="proyecto-etiqueta">
-            <span>PROYECTO_02 // RESIDENCIAL</span>
-            🏛️ Proyecto Casa Dufaur, San Isidro (BA)
+            <span>PROYECTO_02 // URBANISMO</span>
+            🏛️ Visualización Urbana
           </div>
         </div>
         <div class="proyecto-item">
-          <img src="img/proyecto_ca_01.webp" alt="Proyecto Casa Ayacucho, San Isidro (BA)" class="zoomable" loading="lazy">
+          <img src="renders/render_003.webp" alt="Geomática y Cartografía" class="zoomable" loading="lazy">
           <div class="proyecto-etiqueta">
-            <span>PROYECTO_03 // RESIDENCIAL</span>
-            🏛️ Proyecto Casa Ayacucho, San Isidro (BA)
+            <span>PROYECTO_03 // GEOMÁTICA</span>
+            🏛️ Geomática y Cartografía
           </div>
         </div>
       </div>
       <a href="proyectos.html" class="btn-ver-mas">+ Ver más proyectos →</a>
     </section>
-
 
     <!-- =========================================================
          SECCIÓN: SERVICIOS
@@ -1083,15 +1042,7 @@
           </div>
         </div>
       </div>
-          <!--      <a href="servicios.html" class="btn-ver-mas">+ Ver más servicios →</a>  -->
     </section>
-
-
-
-
-
-
-
 
     <!-- =========================================================
          CTA WHATSAPP DIRECTO
@@ -1104,8 +1055,6 @@
       </a>
     </div>
 
-
-
     <!-- =========================================================
          SECCIÓN: CONTACTO
          ========================================================= -->
@@ -1113,54 +1062,32 @@
       <p class="section-eyebrow">Canales de comunicación</p>
       <h2>Contacto</h2>
       <div class="contacto-info">
-
-
-
-
         <div class="contacto-item">
           <span class="icono">🌐</span>
           <div>
-            <strong>Portal AEC - Web principal</strong><br>
+            <strong>PORTAL_AEC · HUB CENTRAL</strong><br>
             <a href="https://plangeo.github.io/" target="_blank" rel="noopener noreferrer"
             class="contacto-enlace">[ + plangeo.github.io ]</a>
           </div>
         </div>
 
-
         <div class="contacto-item">
           <span class="icono">🔗</span>
           <div>
             <strong>Diseño y Dirección </strong><br>
-            <a href="https://plangeo.github.io/io
-            " target="_blank" rel="noopener noreferrer"
+            <a href="https://plangeo.github.io/io" target="_blank" rel="noopener noreferrer"
             class="contacto-enlace"> [+ Mario Molina ] </a>
           </div>
         </div>
 
-
-
-
-   <!--     <div class="contacto-item">
-          <span class="icono">🌐</span>
-          <div>
-            <strong>Enlaces y redes sociales:</strong><br>
-            <a href="https://bio.site/mmolina" target="_blank" rel="noopener noreferrer"
-            class="contacto-enlace">[+ bio.site/mmolina]</a>
-          </div>
-        </div>
-  -->
-
-
         <div class="contacto-item">
           <span class="icono">📱</span>
           <div>
-            <strong>WhatsApp Directo:</strong><br>
+            <strong>Consultas· WhatsApp Directo:</strong><br>
             <a href="https://wa.me/5492345446330" target="_blank" rel="noopener noreferrer"
             class="contacto-enlace"> [WA] +54 9 2345 44-6330</a>
           </div>
         </div>
-
-
 
         <div class="contacto-item">
           <span class="icono">📍</span>
@@ -1171,7 +1098,6 @@
         </div>
       </div>
     </section>
-
 
     <!-- =========================================================
          FOOTER
@@ -1190,32 +1116,94 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: CARRUSEL HERO + LIGHTBOX ZOOM + SCROLL FIJO
+       JAVASCRIPT: CARRUSEL (LISTA LIMPIA) + LIGHTBOX + SCROLL
        ========================================================= -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. Carrusel del Hero
-      const slides = document.querySelectorAll('.hero-slide');
-      const dots = document.querySelectorAll('.hero-dot');
+    (function () {
+      // =========================================================================
+      // 1. CONFIGURACIÓN CENTRALIZADA DEL CARRUSEL (Fácil de mantener)
+      // =========================================================================
+      const slides = [
+        { src: 'renders/render_001.webp', tag: '> 01/08 :: DISENO_RESIDENCIAL_3D', alt: 'Diseño Residencial 3D' },
+        { src: 'renders/render_002.webp', tag: '> 02/08 :: VISUALIZACION_URBANA', alt: 'Visualización Urbana' },
+        { src: 'renders/render_003.webp', tag: '> 03/08 :: GEOMATICA_Y_CARTOGRAFIA', alt: 'Geomática y Cartografía' },
+        { src: 'renders/render_004.webp', tag: '> 04/08 :: DIGITALIZACION DE ARCHIVOS EN PAPEL A CAD_GIS BIM', alt: 'Digitalización de archivos a CAD/GIS/BIM' },
+        { src: 'renders/render_005.webp', tag: '> 05/08 :: ARQUITECTURA_INTERIOR_3D', alt: 'Arquitectura Interior 3D' },
+        { src: 'renders/render_006.webp', tag: '> 06/08 :: DIRECCION_TECNICA_OBRAS', alt: 'Dirección Técnica de Obras' },
+        { src: 'renders/render_007.webp', tag: '> 07/08 :: PROYECTO_CIVIL 3D_VIVIENDA', alt: 'Proyecto Civil 3D Vivienda' },
+        { src: 'renders/render_008.webp', tag: '> 08/08 :: MODELADO_3D_INTERIOR', alt: 'Modelado 3D Interior' }
+      ];
+
+      // Referencias al DOM
+      const slidesContainer = document.querySelector('.hero-slides');
+      const dotsContainer = document.getElementById('heroDots');
       const captionEl = document.getElementById('heroCaption');
       const prevBtn = document.getElementById('heroPrev');
       const nextBtn = document.getElementById('heroNext');
+      
       let currentIndex = 0;
       let autoPlayTimer;
 
+      // =========================================================================
+      // 2. GENERACIÓN DINÁMICA DEL HTML (Limpia y automática)
+      // =========================================================================
+      slidesContainer.innerHTML = '';
+      dotsContainer.innerHTML = '';
+
+      slides.forEach((slide, index) => {
+        // Crear slide
+        const slideDiv = document.createElement('div');
+        slideDiv.className = `hero-slide ${index === 0 ? 'active' : ''}`;
+        slideDiv.setAttribute('data-caption', slide.tag);
+        
+        const img = document.createElement('img');
+        img.src = slide.src;
+        img.alt = slide.alt;
+        if (index === 0) {
+          img.setAttribute('fetchpriority', 'high');
+          img.setAttribute('decoding', 'async');
+        } else {
+          img.setAttribute('decoding', 'async');
+          img.setAttribute('loading', 'lazy');
+        }
+        slideDiv.appendChild(img);
+        slidesContainer.appendChild(slideDiv);
+
+        // Crear punto de navegación (dot)
+        const dotBtn = document.createElement('button');
+        dotBtn.className = `hero-dot ${index === 0 ? 'active' : ''}`;
+        dotBtn.setAttribute('aria-label', `Proyecto ${index + 1}`);
+        dotBtn.setAttribute('data-index', index);
+        dotsContainer.appendChild(dotBtn);
+      });
+
+      // Pre-carga de imágenes en segundo plano para transiciones suaves
+      slides.forEach(item => { const i = new Image(); i.src = item.src; });
+
+      // =========================================================================
+      // 3. LÓGICA DE CONTROL DEL CARRUSEL
+      // =========================================================================
       function showSlide(index) {
         if (index >= slides.length) index = 0;
         if (index < 0) index = slides.length - 1;
-        slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+        
+        // Actualizar slides
+        const allSlides = document.querySelectorAll('.hero-slide');
+        allSlides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+        
+        // Actualizar dots
+        const allDots = document.querySelectorAll('.hero-dot');
+        allDots.forEach((dot, i) => dot.classList.toggle('active', i === index));
 
-        const rawCaption = slides[index].getAttribute('data-caption') || '';
+        // Actualizar caption (formato: > XX/YY :: TEXTO)
+        const rawCaption = slides[index].tag;
         const parts = rawCaption.split('::');
         if (parts.length === 2) {
-          captionEl.innerHTML = `<strong>${parts[0]}::</strong>${parts[1]}`;
+          captionEl.innerHTML = `<strong>${parts[0].trim()}::</strong>${parts[1].trim()}`;
         } else {
           captionEl.textContent = rawCaption;
         }
+        
         currentIndex = index;
       }
 
@@ -1224,31 +1212,39 @@
 
       function resetAutoPlay() {
         clearInterval(autoPlayTimer);
-        autoPlayTimer = setInterval(nextSlide, 6000);
+        autoPlayTimer = setInterval(nextSlide, 5000); // 5 segundos
       }
 
+      // Event listeners
       nextBtn.addEventListener('click', () => { nextSlide(); resetAutoPlay(); });
       prevBtn.addEventListener('click', () => { prevSlide(); resetAutoPlay(); });
-      dots.forEach(dot => {
+      
+      document.querySelectorAll('.hero-dot').forEach(dot => {
         dot.addEventListener('click', () => {
           const idx = parseInt(dot.getAttribute('data-index'), 10);
-          showSlide(idx); resetAutoPlay();
+          showSlide(idx); 
+          resetAutoPlay();
         });
       });
+
+      // Iniciar carrusel
+      showSlide(0);
       resetAutoPlay();
 
-      // 2. Lightbox para ampliar infografías y proyectos
+      // =========================================================================
+      // 4. LIGHTBOX (Visor de imágenes en pantalla completa)
+      // =========================================================================
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightboxImg');
       const lightboxClose = document.getElementById('lightboxClose');
-      const zoomables = document.querySelectorAll('.zoomable');
-
-      zoomables.forEach(img => {
-        img.addEventListener('click', () => {
-          lightboxImg.src = img.src;
-          lightboxImg.alt = img.alt;
+      
+      // Delegación de eventos para elementos .zoomable
+      document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('zoomable')) {
+          lightboxImg.src = e.target.src;
+          lightboxImg.alt = e.target.alt;
           lightbox.classList.add('active');
-        });
+        }
       });
 
       function closeLightbox() { lightbox.classList.remove('active'); }
@@ -1258,7 +1254,9 @@
         if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
       });
 
-      // 3. CORRECCIÓN ROBUSTA DE NAVEGACIÓN A #SERVICIOS
+      // =========================================================================
+      // 5. SCROLL SUAVE A #SERVICIOS
+      // =========================================================================
       document.querySelectorAll('a[href="#servicios"]').forEach(link => {
         link.addEventListener('click', function(e) {
           e.preventDefault();
@@ -1267,15 +1265,11 @@
             const headerOffset = 70;
             const elementPosition = target.getBoundingClientRect().top;
             const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-            window.scrollTo({
-              top: offsetPosition,
-              behavior: 'smooth'
-            });
+            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
           }
         });
       });
-    });
+    })();
   </script>
 </body>
 </html>
